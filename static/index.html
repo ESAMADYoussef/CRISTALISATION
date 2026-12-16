@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KCl Process Studio — Simulateur DWSIM, Usine 3D Réaliste & Cristallisation KCl (G02)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       BARRE SUPÉRIEURE (Logo + Navigation + Langue + Actions 3D)
+       ========================================================= -->
+  <header class="topbar">
+    <div class="brand" id="brand-home-link" title="Retour à l'accueil">
+      <!-- Logo SVG Professionnel CrystalKCl -->
+      <svg class="brand-logo-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Logo KCl Studio">
+        <defs>
+          <linearGradient id="bordeauxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#96283b" />
+            <stop offset="100%" stop-color="#56111d" />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bordeauxGrad)" />
+        <polygon points="32,10 50,21 50,43 32,54 14,43 14,21" fill="none" stroke="#f6c9a5" stroke-width="2.5" />
+        <rect x="23" y="20" width="6" height="24" rx="2" fill="#ffffff" />
+        <rect x="35" y="16" width="6" height="28" rx="2" fill="#f6c9a5" />
+        <path d="M18 46 H46" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+        <text x="32" y="59" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="800" font-family="Segoe UI">KCl·3D</text>
+      </svg>
+      <div>
+        <h1 class="brand-title" data-i18n="brand_title">KCl Process Studio · Séparation Sélective (G02)</h1>
+        <p class="brand-sub" id="engine-status-text" data-i18n="brand_sub">Évaporation Triple Effet & Cristallisation Fractionnée · DWSIM + Pitzer + Jumeau 3D</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Navigation principale">
+      <button class="nav-btn active" data-page="page-home" data-i18n="nav_home">Accueil</button>
+      <button class="nav-btn" data-page="page-plant3d" data-i18n="nav_plant3d">Usine 3D Réaliste</button>
+      <button class="nav-btn" data-page="page-dwsim" data-i18n="nav_dwsim">Simulateur DWSIM</button>
+      <button class="nav-btn" data-page="page-dashboard" data-i18n="nav_dashboard">Dashboard Dynamique</button>
+      <button class="nav-btn" data-page="page-solubility" data-i18n="nav_solubility">Solubilité</button>
+    </nav>
+
+    <div class="action-buttons">
+      <!-- Bouton en haut de changer la langue -->
+      <div class="lang-switcher" role="group" aria-label="Changer la langue">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ar">AR</button>
+      </div>
+      <button class="btn btn-sage" id="btn-open-unitops">
+        <span>⚙️</span> <span data-i18n="btn_unitops">Opérations Unitaires 3D</span>
+      </button>
+      <button class="btn btn-ursina" id="btn-ursina-phreeqc">
+        <span>🧊</span> <span data-i18n="btn_ursina">Ursina / Jumeau 3D + PHREEQC</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       PAGE 0 : PAGE D'ACCUEIL COMPLÈTE (Photo Industrie, Résumé,
+       Tableau des Services, Barre de Réclamation, Détails)
+       ========================================================= -->
+  <main id="page-home" class="page active">
+    <section class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div>
+          <div class="hero-pill" data-i18n="hero_pill">Plateforme Industrielle · Génie des Procédés FST S6 · Procédé G02</div>
+          <h2 class="hero-title">
+            <span data-i18n="hero_title_1">Simulation Industrielle & Jumeau 3D de </span>
+            <span data-i18n="hero_title_span">Cristallisation Sélective du KCl</span>
+          </h2>
+          <p class="hero-summary" data-i18n="hero_summary">
+            Application complète d'ingénierie des procédés pour la séparation sélective du chlorure de potassium (KCl) à partir de saumures multisalines (NaCl–KCl–MgCl₂–H₂O). Elle combine un simulateur complet type DWSIM, un moteur thermodynamique Pitzer / Extended UNIQUAC / PHREEQC, des diagrammes de solubilité dynamiques et une usine 3D photoréaliste interactive.
+          </p>
+          <div class="hero-cta-row">
+            <button class="hero-btn-main hero-btn-primary" data-goto="page-plant3d">
+              <span>🏭</span> <span data-i18n="hero_cta_3d">Explorer l'Usine 3D Réaliste</span>
+            </button>
+            <button class="hero-btn-main hero-btn-secondary" data-goto="page-dwsim">
+              <span>🧪</span> <span data-i18n="hero_cta_dwsim">Ouvrir le Logiciel DWSIM</span>
+            </button>
+            <button class="hero-btn-main hero-btn-outline" data-goto="page-dashboard">
+              <span>📊</span> <span data-i18n="hero_cta_dash">Dashboard & KPIs Temps Réel</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-telemetry-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong style="font-size:14.5px; color:var(--bordeaux-deep);" data-i18n="hero_tele_title">État Temps Réel de l'Usine (G02)</strong>
+              <div style="font-size:11.5px; color:var(--ink-muted);" data-i18n="hero_tele_sub">Solveur séquentiel modulaire convergé</div>
+            </div>
+            <span class="pill bordeaux">LIVE</span>
+          </div>
+          <div class="hero-telemetry-grid">
+            <div class="hero-stat-box">
+              <div class="lbl">KCl Produit Sec (S19)</div>
+              <div class="val" id="home-kpi-kcl">-- kg/h</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="lbl">Rendement KCl</div>
+              <div class="val" id="home-kpi-yield">-- %</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="lbl">NaCl Séparé (S7)</div>
+              <div class="val" id="home-kpi-nacl">-- kg/h</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="lbl">MgCl₂ Eau-Mère (S14)</div>
+              <div class="val" id="home-kpi-mg">-- %</div>
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:12px; color:var(--ink-muted); display:flex; justify-content:space-between;">
+            <span>Évap. Triple Effet : <strong id="home-kpi-evap">--</strong></span>
+            <span>Économie Vapeur : <strong id="home-kpi-econ">--</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-container">
+      <!-- Rôle & Fonction de l'application -->
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-i18n="role_kicker">Architecture & Rôle de l'Application</div>
+          <h3 class="section-title" data-i18n="role_title">Une plateforme intégrée du Flowsheet thermodynamique à l'Usine 3D</h3>
+        </div>
+      </div>
+
+      <div class="role-cards-grid">
+        <div class="role-card">
+          <div class="role-card-icon">♨️</div>
+          <h4 data-i18n="role_c1_t">Évaporation Triple Effet</h4>
+          <p data-i18n="role_c1_d">Modélisation thermique et hydraulique EV-103 → EV-102 → EV-101 avec précipitation sélective de l'halite (NaCl) à chaud et économie de vapeur optimisée.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-card-icon">💎</div>
+          <h4 data-i18n="role_c2_t">Cristallisation Fractionnée</h4>
+          <p data-i18n="role_c2_d">Refroidissement sous vide en 3 étages (CR-201 → CR-202 → CR-203) pour cristalliser la sylvite (KCl) de haute pureté sans co-précipitation de carnallite.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-card-icon">🖥️</div>
+          <h4 data-i18n="role_c3_t">Logiciel DWSIM Intégré</h4>
+          <p data-i18n="role_c3_d">Environnement identique à DWSIM : barre de menus, palette glisser-déposer, ports, tables des courants, réactions, étude de sensibilité et optimiseur.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-card-icon">🏭</div>
+          <h4 data-i18n="role_c4_t">Usine 3D WebGL PBR</h4>
+          <p data-i18n="role_c4_d">Jumeau numérique industriel 3D temps réel avec colonnes à voyants, pompes centrifuges, passerelles jaunes, convoyeurs, salle de contrôle vitrée et flux animés.</p>
+        </div>
+      </div>
+
+      <!-- Tableau des services offerts par l'application -->
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-i18n="srv_kicker">Catalogue Fonctionnel</div>
+          <h3 class="section-title" data-i18n="srv_title">Tableau des Services Offerts par l'Application</h3>
+        </div>
+      </div>
+
+      <div class="services-table-wrap">
+        <table class="services-table">
+          <thead>
+            <tr>
+              <th data-i18n="srv_col_service">Service</th>
+              <th data-i18n="srv_col_module">Module / Outil</th>
+              <th data-i18n="srv_col_desc">Description Technique & Fonctions</th>
+              <th data-i18n="srv_col_models">Moteurs & Données</th>
+              <th data-i18n="srv_col_action">Accès</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="srv_1_name">Jumeau Numérique Usine 3D Réaliste</strong></td>
+              <td><span class="service-badge" data-i18n="srv_1_mod">Three.js PBR + Raycasting</span></td>
+              <td data-i18n="srv_1_desc">Visualisation industrielle grandeur nature : colonnes EV/CR détaillées (brides, hublots, agitateurs), pompes avec moteurs et carters, sécheur rotatif, racks & salle SCADA.</td>
+              <td data-i18n="srv_1_mod2">WebGL 2.0 · OrbitControls · Ursina</td>
+              <td><button class="btn btn-sm btn-bordeaux" data-goto="page-plant3d" data-i18n="srv_open">Ouvrir →</button></td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="srv_2_name">Simulateur Procédé Type DWSIM</strong></td>
+              <td><span class="service-badge" data-i18n="srv_2_mod">DWSIM Workspace (MDI)</span></td>
+              <td data-i18n="srv_2_desc">Même ergonomie et fonctionnalités que le logiciel DWSIM : PFD glisser-déposer, connexions, Master Table, gestionnaire composés/réactions, Sensibilité & Optimiseur.</td>
+              <td data-i18n="srv_2_mod2">Wegstein · Nested Loops · PHREEQC</td>
+              <td><button class="btn btn-sm btn-bordeaux" data-goto="page-dwsim" data-i18n="srv_open">Ouvrir →</button></td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="srv_3_name">Grand Dashboard Dynamique</strong></td>
+              <td><span class="service-badge" data-i18n="srv_3_mod">Temps Réel & Bilans</span></td>
+              <td data-i18n="srv_3_desc">Pilotage interactif des débits S1, températures, puissance chaudière et purge SPL-101 avec 8 KPIs, 4 graphiques dynamiques, alertes carnallite et export CSV.</td>
+              <td data-i18n="srv_3_mod2">24 Courants · Bilan Matière/Énergie</td>
+              <td><button class="btn btn-sm btn-bordeaux" data-goto="page-dashboard" data-i18n="srv_open">Ouvrir →</button></td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="srv_4_name">Courbes & Diagrammes de Solubilité</strong></td>
+              <td><span class="service-badge" data-i18n="srv_4_mod">Système Quaternaire</span></td>
+              <td data-i18n="srv_4_desc">Tracé binaire S(T), isothermes ternaires 25–100°C et effet de relargage MgCl₂ avec superposition en direct de la trajectoire du procédé.</td>
+              <td data-i18n="srv_4_mod2">Pitzer · Extended UNIQUAC</td>
+              <td><button class="btn btn-sm btn-bordeaux" data-goto="page-solubility" data-i18n="srv_open">Ouvrir →</button></td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="srv_5_name">Encyclopédie Opérations Unitaires 3D</strong></td>
+              <td><span class="service-badge" data-i18n="srv_5_mod">22 Équipements DWSIM</span></td>
+              <td data-i18n="srv_5_desc">Étude pédagogique et industrielle de 22 opérations unitaires (évaporateurs, pompes, vannes, cyclones, colonnes MESH) avec équations et modèles 3D animés.</td>
+              <td data-i18n="srv_5_mod2">Modèles 3D PBR + Bilans DWSIM</td>
+              <td><button class="btn btn-sm btn-bordeaux" data-goto="page-unitops" data-i18n="srv_open">Ouvrir →</button></td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="srv_6_name">Base de Données SQLite & Support</strong></td>
+              <td><span class="service-badge" data-i18n="srv_6_mod">process_db.sqlite</span></td>
+              <td data-i18n="srv_6_desc">Édition persistante des composés, réactions d'équilibre (log K, ΔHr°), sauvegarde de scénarios et gestion des réclamations utilisateurs.</td>
+              <td data-i18n="srv_6_mod2">SQLite 3 · API REST JSON</td>
+              <td><button class="btn btn-sm btn-bordeaux" id="btn-scroll-complaint" data-i18n="srv_open">Ouvrir →</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Barre de réclamation utilisateur -->
+      <div class="section-header" id="complaint-anchor">
+        <div>
+          <div class="section-kicker" data-i18n="comp_kicker">Support & Amélioration Continue</div>
+          <h3 class="section-title" data-i18n="comp_title">Barre de Réclamation & Retour Utilisateur</h3>
+        </div>
+      </div>
+
+      <section class="complaint-section">
+        <p style="margin:0 0 16px; color:var(--ink-muted); font-size:13.5px;" data-i18n="comp_sub">
+          Signalez une anomalie thermodynamique, un bug d'interface ou proposez une amélioration. Chaque réclamation est enregistrée dans la base SQLite avec un numéro de ticket.
+        </p>
+
+        <div class="complaint-grid">
+          <form id="complaint-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="comp-name" data-i18n="comp_name">Nom complet *</label>
+                <input id="comp-name" class="form-control" type="text" required placeholder="Ex: Youssef El Amrani" />
+              </div>
+              <div class="form-group">
+                <label for="comp-email" data-i18n="comp_email">Adresse Email *</label>
+                <input id="comp-email" class="form-control" type="email" required placeholder="exemple@fst.ac.ma" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="comp-org" data-i18n="comp_org">Établissement / Entreprise</label>
+                <input id="comp-org" class="form-control" type="text" placeholder="FST / Génie des Procédés" />
+              </div>
+              <div class="form-group">
+                <label for="comp-module" data-i18n="comp_module">Module concerné</label>
+                <select id="comp-module" class="form-control">
+                  <option value="Usine 3D Réaliste">Usine 3D Réaliste</option>
+                  <option value="Simulateur DWSIM">Simulateur DWSIM</option>
+                  <option value="Dashboard Dynamique">Dashboard Dynamique</option>
+                  <option value="Courbes de Solubilité">Courbes de Solubilité</option>
+                  <option value="Thermodynamique PHREEQC">Thermodynamique PHREEQC</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="comp-priority" data-i18n="comp_priority">Priorité</label>
+                <select id="comp-priority" class="form-control">
+                  <option value="Normale">Normale</option>
+                  <option value="Urgente">Urgente</option>
+                  <option value="Critique">Critique</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="comp-subject" data-i18n="comp_subject">Objet de la réclamation *</label>
+                <input id="comp-subject" class="form-control" type="text" required placeholder="Ex: Calibrage pompe P-203 ou alerte carnallite" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="comp-message" data-i18n="comp_msg">Description détaillée *</label>
+              <textarea id="comp-message" class="form-control" rows="3" required placeholder="Décrivez votre demande ou le comportement observé..."></textarea>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-bordeaux" style="padding:10px 20px; font-size:13.5px;" data-i18n="comp_submit">
+                Envoyer la Réclamation
+              </button>
+              <span id="complaint-feedback" style="font-size:12.5px; font-weight:700;"></span>
+            </div>
+          </form>
+
+          <div class="complaint-history-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong style="color:var(--bordeaux-deep); font-size:13.5px;" data-i18n="comp_list_title">Tickets & Réclamations Récents</strong>
+              <span class="pill bordeaux" id="complaint-count-badge">0</span>
+            </div>
+            <div id="complaints-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ / Détails techniques -->
+      <div class="section-header">
+        <div>
+          <div class="section-kicker" data-i18n="faq_kicker">Documentation Rapide</div>
+          <h3 class="section-title" data-i18n="faq_title">Détails Techniques & Guide d'Utilisation</h3>
+        </div>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h5 data-i18n="faq_1_q">Comment fonctionne la sélectivité NaCl / KCl ?</h5>
+          <p style="margin:0; font-size:12.5px; color:var(--ink-muted);" data-i18n="faq_1_a">
+            La solubilité du NaCl varie très peu avec la température (~36 à 39 g/100g H₂O), il précipite donc par évaporation à 80–100°C (EV-102/101). À l'inverse, la solubilité du KCl chute fortement au refroidissement (56 → 35 g/100g H₂O), permettant sa cristallisation pure dans CR-201..203.
+          </p>
+        </div>
+        <div class="faq-card">
+          <h5 data-i18n="faq_2_q">Pourquoi contrôler la purge SPL-101 (S15) ?</h5>
+          <p style="margin:0; font-size:12.5px; color:var(--ink-muted);" data-i18n="faq_2_a">
+            Le MgCl₂ s'accumule dans la boucle de recyclage S16. S'il dépasse 10–12 % massique dans S14, la carnallite (KCl·MgCl₂·6H₂O) précipite et contamine le produit KCl. La purge S15 régule ce seuil.
+          </p>
+        </div>
+        <div class="faq-card">
+          <h5 data-i18n="faq_3_q">Comment utiliser le simulateur DWSIM intégré ?</h5>
+          <p style="margin:0; font-size:12.5px; color:var(--ink-muted);" data-i18n="faq_3_a">
+            Dans l'onglet Simulateur DWSIM, utilisez la barre de menus (Fichier, Insérer, Outils, Solveur), glissez des blocs depuis la palette de gauche vers le PFD, ou lancez une Étude de Sensibilité et l'Optimiseur.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="home-footer">
+      <div class="home-footer-inner">
+        <div>
+          <strong>KCl Process Studio v2.0</strong> · Séparation Sélective KCl (NaCl–KCl–MgCl₂–H₂O) · Projet Génie des Procédés G02 (FST S6)
+        </div>
+        <div>
+          Three.js WebGL PBR · DWSIM MDI Engine · PHREEQC / Pitzer · SQLite 3
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       PAGE 1 : USINE INDUSTRIELLE 3D RÉALISTE (Three.js PBR)
+       ========================================================= -->
+  <main id="page-plant3d" class="page">
+    <div class="plant3d-layout">
+      <div class="plant3d-viewport-card">
+        <div class="plant3d-toolbar">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <strong style="color:var(--bordeaux-deep); font-size:13.5px;">🏭 Jumeau Numérique Industriel 3D (G02)</strong>
+            <button class="btn btn-sm" data-cam="overview">Vue Générale</button>
+            <button class="btn btn-sm" data-cam="evaporators">Colonnes EV-101..103</button>
+            <button class="btn btn-sm" data-cam="pumps">Pompes & HX-101</button>
+            <button class="btn btn-sm" data-cam="crystallizers">Cristalliseurs CR-201..203</button>
+            <button class="btn btn-sm" data-cam="dryer">Sécheur & Convoyeur</button>
+            <button class="btn btn-sm" data-cam="scada">Salle SCADA</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label style="font-size:11.5px; font-weight:700;"><input type="checkbox" id="chk-3d-cutaway" /> Coupes verre</label>
+            <label style="font-size:11.5px; font-weight:700;"><input type="checkbox" id="chk-3d-labels" checked /> Étiquettes</label>
+            <label style="font-size:11.5px; font-weight:700;"><input type="checkbox" id="chk-3d-autotour" /> Visite Auto</label>
+            <label style="font-size:11.5px; font-weight:700;">Vitesse flux: <input type="range" id="rng-3d-speed" min="0.2" max="2.5" step="0.1" value="1" style="width:70px; vertical-align:middle;" /></label>
+            <button class="btn btn-sm btn-bordeaux" id="btn-3d-pause">⏸ Pause</button>
+          </div>
+        </div>
+
+        <div class="plant3d-canvas-wrap">
+          <canvas id="plant3d-main-canvas"></canvas>
+          <div class="plant3d-hud-top">
+            <div class="hud-chip">🖱️ Clic gauche = Orbiter · Clic droit = Déplacer · Molette = Zoom · Cliquer sur une colonne/pompe pour inspecter</div>
+            <div class="hud-chip" id="plant3d-live-badge">KCl: -- kg/h | NaCl: -- kg/h</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="plant3d-inspector-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <div style="font-size:11px; font-weight:800; color:var(--bordeaux);">INSPECTEUR ÉQUIPEMENT 3D</div>
+            <h3 id="plant3d-sel-title" style="margin:2px 0 0; font-size:16px;">EV-101 — Évaporateur 1er Effet</h3>
+          </div>
+          <span class="pill bordeaux" id="plant3d-sel-cat">Évaporation</span>
+        </div>
+        <div id="plant3d-sel-details" style="margin-bottom:12px;"></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-bordeaux" id="btn-plant3d-goto-dwsim" style="flex:1;">Inspecter dans DWSIM →</button>
+          <button class="btn btn-sm btn-sage" id="btn-plant3d-phreeqc" style="flex:1;">⚗️ Actualiser PHREEQC</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+        <div style="font-size:12px; font-weight:700; color:var(--bordeaux-deep); margin-bottom:6px;">Légende Industrielle 3D</div>
+        <div style="font-size:11.8px; color:var(--ink-muted); line-height:1.6;">
+          • <strong>Bleu</strong> : Saumure multisaline (S1–S6, S8, S10–S16)<br/>
+          • <strong>Rose / Bordeaux</strong> : Vapeurs de chauffe & flash (S20, V1–V4)<br/>
+          • <strong>Jaune Sécurité</strong> : Passerelles, garde-corps, racks & carters pompes<br/>
+          • <strong>Hublots / Coupes</strong> : Ébullition interne, agitateurs & cristaux KCl/NaCl
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 2 : SIMULATEUR EXACTEMENT COMME DWSIM DESKTOP
+       ========================================================= -->
+  <main id="page-dwsim" class="page">
+    <div class="dwsim-window">
+      <!-- Barre de Menus DWSIM -->
+      <div class="dwsim-menubar">
+        <div class="dwsim-menu-items">
+          <div class="dwsim-menu-item">
+            <button class="dwsim-menu-trigger">Fichier</button>
+            <div class="dwsim-dropdown">
+              <button data-menu-act="new">Nouveau Flowsheet (Nominal G02) <span>Ctrl+N</span></button>
+              <button data-menu-act="export-json">Exporter Flowsheet (.json)</button>
+              <button data-menu-act="export-csv">Exporter Courants (.csv)</button>
+              <hr />
+              <button data-menu-act="save-scenario">Sauvegarder Scénario SQLite <span>Ctrl+S</span></button>
+              <button data-menu-act="print-report">Générer Rapport Ingénierie</button>
+            </div>
+          </div>
+          <div class="dwsim-menu-item">
+            <button class="dwsim-menu-trigger">Édition</button>
+            <div class="dwsim-dropdown">
+              <button data-menu-act="mode-select">Mode Sélection / Déplacement</button>
+              <button data-menu-act="mode-connect">Mode Connexion Ports (Tuyau)</button>
+              <button data-menu-act="reset-layout">Réinitialiser Disposition PFD</button>
+            </div>
+          </div>
+          <div class="dwsim-menu-item">
+            <button class="dwsim-menu-trigger">Insérer</button>
+            <div class="dwsim-dropdown">
+              <button data-menu-act="insert-stream">Courant Matière (Material Stream)</button>
+              <button data-menu-act="insert-pump">Pompe Centrifuge (Pump)</button>
+              <button data-menu-act="insert-hx">Échangeur Thermique (Heat Exchanger)</button>
+              <button data-menu-act="insert-flash">Séparateur Flash (Flash Drum)</button>
+              <button data-menu-act="insert-valve">Vanne de Détente (Valve)</button>
+              <hr />
+              <button data-menu-act="toggle-master">Afficher / Masquer Master Table PFD</button>
+            </div>
+          </div>
+          <div class="dwsim-menu-item">
+            <button class="dwsim-menu-trigger">Outils</button>
+            <div class="dwsim-dropdown">
+              <button data-menu-act="open-sensitivity">Analyse de Sensibilité (Sensitivity Study)</button>
+              <button data-menu-act="open-optimizer">Optimiseur Flowsheet (Optimizer)</button>
+              <button data-menu-act="open-envelope">Enveloppe de Phase / Courbe P-T</button>
+              <button data-menu-act="open-compounds">Gestionnaire de Composés</button>
+              <button data-menu-act="open-reactions">Gestionnaire de Réactions</button>
+            </div>
+          </div>
+          <div class="dwsim-menu-item">
+            <button class="dwsim-menu-trigger">Solveur</button>
+            <div class="dwsim-dropdown">
+              <button data-menu-act="solve">Résoudre Flowsheet (Solve) <span>F5</span></button>
+              <button data-menu-act="phreeqc">Vérification PHREEQC (pitzer.dat)</button>
+              <button data-menu-act="toggle-autocalc">Basculer Auto-Calcul</button>
+            </div>
+          </div>
+          <div class="dwsim-menu-item">
+            <button class="dwsim-menu-trigger">Vue</button>
+            <div class="dwsim-dropdown">
+              <button data-menu-act="zoom-in">Zoom +</button>
+              <button data-menu-act="zoom-out">Zoom −</button>
+              <button data-menu-act="fit-view">Ajuster à la Fenêtre (Fit)</button>
+              <button data-menu-act="toggle-grid">Afficher / Masquer Grille PFD</button>
+              <button data-menu-act="open-3d">Ouvrir Usine 3D Réaliste</button>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:11.5px; opacity:0.9;">DWSIM Simulation Environment · KCl_G02_TripleEffet.dwxmz</div>
+      </div>
+
+      <!-- Barre d'outils DWSIM -->
+      <div class="dwsim-toolbar">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-bordeaux" id="btn-dwsim-solve">▶ Résoudre (F5)</button>
+          <button class="btn btn-sm" id="btn-dwsim-phreeqc">⚗️ PHREEQC</button>
+          <button class="btn btn-sm" id="btn-dwsim-connect">🔗 Connecter Ports</button>
+          <button class="btn btn-sm" id="btn-dwsim-master-tbl">📋 Master Table PFD</button>
+          <button class="btn btn-sm" id="btn-dwsim-grid">⊞ Grille</button>
+          <button class="btn btn-sm" id="btn-dwsim-save-scenario">💾 Sauvegarder</button>
+          <button class="btn btn-sm" id="btn-dwsim-reset">↺ Nominal</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label style="font-size:11.5px; font-weight:700; color:var(--ink-muted);">Package:</label>
+          <select id="dwsim-thermo-select" class="input-field" style="width:225px;">
+            <option value="PHREEQC Pitzer + Extended UNIQUAC">PHREEQC Pitzer + Extended UNIQUAC</option>
+            <option value="Extended UNIQUAC (DWSIM)">Extended UNIQUAC (DWSIM)</option>
+            <option value="Pitzer Analytique Calibré">Pitzer Analytique Calibré</option>
+          </select>
+          <label style="font-size:11.5px; font-weight:700; color:var(--ink-muted);">Flash:</label>
+          <select id="dwsim-flash-select" class="input-field" style="width:140px;">
+            <option>Nested Loops (SLE/VLE)</option>
+            <option>Gibbs Minimization</option>
+          </select>
+          <span class="pill slurry" id="dwsim-conv-badge">Convergé</span>
+        </div>
+      </div>
+
+      <div class="dwsim-shell">
+        <!-- Palette DWSIM à gauche (Glisser-déposer ou Cliquer) -->
+        <aside class="dwsim-palette">
+          <div style="font-weight:800; font-size:12.5px; color:var(--bordeaux-deep); margin-bottom:4px;">Object Palette (DWSIM)</div>
+          <div style="font-size:11px; color:var(--ink-muted); margin-bottom:8px;">Glissez vers le PFD pour ajouter · Cliquez pour inspecter</div>
+
+          <div class="palette-cat">Courants (Streams)</div>
+          <div class="palette-item" draggable="true" data-kind="tank" data-label="Material Stream" data-focus="S1"><span>Material Stream (S1)</span><span>→</span></div>
+          <div class="palette-item" draggable="true" data-kind="steambox" data-label="Energy Stream" data-focus="S20"><span>Energy / Steam (S20)</span><span>⚡</span></div>
+
+          <div class="palette-cat">Évaporation & Cristallisation</div>
+          <div class="palette-item" draggable="true" data-kind="evap" data-label="Evaporator" data-focus="EV-103"><span>Évaporateur 3e (EV-103)</span><span>▮</span></div>
+          <div class="palette-item" draggable="true" data-kind="evap" data-label="Evaporator" data-focus="EV-102"><span>Évaporateur 2e (EV-102)</span><span>▮</span></div>
+          <div class="palette-item" draggable="true" data-kind="evap" data-label="Evaporator" data-focus="EV-101"><span>Évaporateur 1er (EV-101)</span><span>▮</span></div>
+          <div class="palette-item" draggable="true" data-kind="cryst" data-label="Crystallizer" data-focus="CR-201"><span>Cristalliseur 1 (CR-201)</span><span>◈</span></div>
+          <div class="palette-item" draggable="true" data-kind="cryst" data-label="Crystallizer" data-focus="CR-202"><span>Cristalliseur 2 (CR-202)</span><span>◈</span></div>
+          <div class="palette-item" draggable="true" data-kind="cryst" data-label="Crystallizer" data-focus="CR-203"><span>Cristalliseur 3 (CR-203)</span><span>◈</span></div>
+
+          <div class="palette-cat">Séparateurs & Séchage</div>
+          <div class="palette-item" draggable="true" data-kind="centrifuge" data-label="Centrifuge" data-focus="S-101"><span>Centrifugeuse NaCl (S-101)</span><span>▽</span></div>
+          <div class="palette-item" draggable="true" data-kind="centrifuge" data-label="Centrifuge" data-focus="S-201"><span>Centrifugeuse KCl (S-201)</span><span>▽</span></div>
+          <div class="palette-item" draggable="true" data-kind="dryer" data-label="Rotary Dryer" data-focus="D-201"><span>Sécheur Rotatif (D-201)</span><span>▱</span></div>
+          <div class="palette-item" draggable="true" data-kind="flash" data-label="Flash Separator" data-focus="EV-103"><span>Flash Drum</span><span>⬭</span></div>
+
+          <div class="palette-cat">Échangeurs & Mélange</div>
+          <div class="palette-item" draggable="true" data-kind="mixer" data-label="Stream Mixer" data-focus="MIX-101"><span>Stream Mixer (MIX-101)</span><span>▷</span></div>
+          <div class="palette-item" draggable="true" data-kind="hx" data-label="Heat Exchanger" data-focus="HX-101"><span>Heat Exchanger (HX-101)</span><span>⊗</span></div>
+          <div class="palette-item" draggable="true" data-kind="cond" data-label="Condenser" data-focus="C-101"><span>Condenser (C-101)</span><span>⊘</span></div>
+          <div class="palette-item" draggable="true" data-kind="splitter" data-label="Stream Splitter" data-focus="SPL-101"><span>Splitter / Purge (SPL-101)</span><span>◁</span></div>
+
+          <div class="palette-cat">Fluides & Pression</div>
+          <div class="palette-item" draggable="true" data-kind="pump" data-label="Pump" data-focus="P-100"><span>Pompe Alim. (P-100)</span><span>◎</span></div>
+          <div class="palette-item" draggable="true" data-kind="pump" data-label="Pump" data-focus="P-203"><span>Pompe Recyc. (P-203)</span><span>◎</span></div>
+          <div class="palette-item" draggable="true" data-kind="valve" data-label="Valve" data-focus="V-101"><span>Vanne Détente (V-101)</span><span>⋈</span></div>
+          <div class="palette-item" draggable="true" data-kind="vpump" data-label="Vacuum Pump" data-focus="VP-101"><span>Pompe à Vide (VP-101)</span><span>◐</span></div>
+        </aside>
+
+        <!-- Zone centrale MDI DWSIM -->
+        <div class="dwsim-mdi-center">
+          <div class="dwsim-mdi-tabs">
+            <button class="dwsim-mdi-tab active" data-mdi="mdi-pfd">📐 Flowsheet (PFD)</button>
+            <button class="dwsim-mdi-tab" data-mdi="mdi-streams">📊 Master Stream Table</button>
+            <button class="dwsim-mdi-tab" data-mdi="mdi-compounds">🧪 Composés & Thermo</button>
+            <button class="dwsim-mdi-tab" data-mdi="mdi-reactions">⚗️ Réactions</button>
+            <button class="dwsim-mdi-tab" data-mdi="mdi-tools">📈 Sensibilité & Optimiseur</button>
+            <button class="dwsim-mdi-tab" data-mdi="mdi-report">📄 Rapport Flowsheet</button>
+          </div>
+
+          <!-- MDI 1 : Flowsheet PFD -->
+          <div class="dwsim-mdi-pane active" id="mdi-pfd">
+            <div class="dwsim-canvas-header">
+              <div>
+                <strong>PFD G02</strong> · <span style="color:var(--ink-muted);">Glisser-déposer Palette · Shift+Glisser = Déplacer bloc · Clic droit = Menu DWSIM</span>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-sm" id="btn-pfd-zoom-in">+</button>
+                <button class="btn btn-sm" id="btn-pfd-zoom-out">−</button>
+                <button class="btn btn-sm" id="btn-pfd-reset-view">Centrer</button>
+              </div>
+            </div>
+            <div class="dwsim-canvas-box">
+              <canvas id="dwsim-pfd-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- MDI 2 : Master Stream Table (Type tableur DWSIM) -->
+          <div class="dwsim-mdi-pane" id="mdi-streams" style="padding:12px; overflow:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong>DWSIM Master Stream Property Table (Tous les Courants)</strong>
+              <button class="btn btn-sm btn-bordeaux" id="btn-dwsim-export-master">Exporter CSV</button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="dwsim-master-table">
+                <thead>
+                  <tr>
+                    <th>Courant</th><th>Phase</th><th>T (°C)</th><th>P (kPa)</th><th>Débit (kg/h)</th>
+                    <th>H₂O (%)</th><th>NaCl (%)</th><th>KCl (%)</th><th>MgCl₂ (%)</th>
+                    <th>Solide NaCl</th><th>Solide KCl</th><th>Densité</th><th>Cp</th><th>H (kJ/kg)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- MDI 3 : Gestionnaire Composés & Paquet Thermo -->
+          <div class="dwsim-mdi-pane" id="mdi-compounds" style="padding:14px; overflow:auto;">
+            <div class="charts-grid" style="margin-bottom:10px;">
+              <div>
+                <h4 style="margin:0 0 8px; color:var(--bordeaux);">Composés Actifs du Flowsheet (SQLite)</h4>
+                <div id="mdi-compounds-grid"></div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 8px; color:var(--bordeaux);">Ajouter un Composé (DWSIM Compound Creator)</h4>
+                <form id="form-add-compound" class="card-beige">
+                  <div class="form-grid-2">
+                    <div class="form-group"><label>ID / Formule</label><input id="add-comp-id" class="form-control" placeholder="Ex: CaCl2" required /></div>
+                    <div class="form-group"><label>Nom Français</label><input id="add-comp-name" class="form-control" placeholder="Chlorure de calcium" required /></div>
+                    <div class="form-group"><label>Masse Molaire (g/mol)</label><input id="add-comp-mw" class="form-control" type="number" step="0.01" value="110.98" /></div>
+                    <div class="form-group"><label>Densité (kg/m³)</label><input id="add-comp-dens" class="form-control" type="number" step="1" value="2150" /></div>
+                  </div>
+                  <button type="submit" class="btn btn-sm btn-bordeaux">+ Ajouter à la Base DWSIM</button>
+                </form>
+
+                <h4 style="margin:14px 0 8px; color:var(--bordeaux);">Paramètres d'Interaction Binaire (UNIQUAC / Pitzer)</h4>
+                <table class="data-table">
+                  <thead><tr><th>Paire Ionique / Moléculaire</th><th>β(0) Pitzer</th><th>u_ij (K)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Na⁺ – Cl⁻ / H₂O</td><td>0.0765</td><td>142.3</td></tr>
+                    <tr><td>K⁺ – Cl⁻ / H₂O</td><td>0.0484</td><td>98.7</td></tr>
+                    <tr><td>Mg²⁺ – Cl⁻ / H₂O</td><td>0.3523</td><td>310.5</td></tr>
+                    <tr><td>K⁺ – Mg²⁺ – Cl⁻ (Carnallite)</td><td>-0.0220</td><td>-64.1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- MDI 4 : Gestionnaire Réactions DWSIM -->
+          <div class="dwsim-mdi-pane" id="mdi-reactions" style="padding:14px; overflow:auto;">
+            <div class="charts-grid" style="margin-bottom:0;">
+              <div>
+                <h4 style="margin:0 0 8px; color:var(--bordeaux);">Jeu de Réactions DWSIM (Reaction Set)</h4>
+                <div id="mdi-reactions-list"></div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 8px; color:var(--bordeaux);">Créer une Réaction d'Équilibre / Conversion</h4>
+                <form id="form-add-reaction" class="card-beige">
+                  <div class="form-group"><label>Nom de la réaction</label><input id="add-rxn-name" class="form-control" required placeholder="Ex: Précipitation CaSO4" /></div>
+                  <div class="form-group"><label>Équation stœchiométrique</label><input id="add-rxn-eq" class="form-control" required placeholder="Ca2+ + SO4^2- <-> CaSO4(s)" /></div>
+                  <div class="form-grid-2">
+                    <div class="form-group"><label>log K (25°C)</label><input id="add-rxn-logk" class="form-control" type="number" step="0.01" value="4.36" /></div>
+                    <div class="form-group"><label>ΔHr° (kJ/mol)</label><input id="add-rxn-dh" class="form-control" type="number" step="0.1" value="-1.8" /></div>
+                  </div>
+                  <button type="submit" class="btn btn-sm btn-bordeaux">+ Ajouter au Jeu de Réactions</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- MDI 5 : Outils DWSIM (Analyse de Sensibilité, Optimiseur, Enveloppe de Phase) -->
+          <div class="dwsim-mdi-pane" id="mdi-tools" style="padding:14px; overflow:auto;">
+            <div class="charts-grid" style="margin-bottom:14px;">
+              <div class="card-beige">
+                <h4 style="margin:0 0 8px; color:var(--bordeaux);">1. Analyse de Sensibilité (DWSIM Sensitivity Study)</h4>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label>Variable Indépendante (X)</label>
+                    <select id="sens-param" class="form-control">
+                      <option value="purge_fraction_pct">Taux de Purge SPL-101 (%)</option>
+                      <option value="boiler_power_mw">Puissance Chaudière S20 (MW)</option>
+                      <option value="cr203_temp_c">Température CR-203 (°C)</option>
+                      <option value="s1_w_kcl">Fraction KCl Alimentation (w)</option>
+                      <option value="s1_mass_flow_kgh">Débit Alimentation S1 (kg/h)</option>
+                      <option value="adj_mgcl2_target_pct">Consigne ADJ MgCl₂ S14 (%)</option>
+                      <option value="hx101_outlet_temp_c">T sortie HX-101 (°C)</option>
+                      <option value="ev101_temp_c">Température EV-101 (°C)</option>
+                      <option value="cr201_temp_c">Température CR-201 (°C)</option>
+                      <option value="s9_makeup_water_kgh">Eau d'appoint S9 (kg/h)</option>
+                      <option value="cond_return_pct">Retour condensat V4 (%)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Variable Dépendante (Y1)</label>
+                    <select id="sens-y1" class="form-control">
+                      <option value="kcl_s19_kgh">Débit KCl Sec S19 (kg/h)</option>
+                      <option value="kcl_yield_pct">Rendement KCl (%)</option>
+                      <option value="nacl_s7_kgh">Débit NaCl S7 (kg/h)</option>
+                      <option value="specific_energy_kwh_kg">Énergie Spécifique (kWh/kg)</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:end; margin-bottom:10px;">
+                  <div class="form-group" style="margin:0;"><label>Min</label><input id="sens-min" class="form-control" type="number" step="0.1" value="4" /></div>
+                  <div class="form-group" style="margin:0;"><label>Max</label><input id="sens-max" class="form-control" type="number" step="0.1" value="20" /></div>
+                  <div class="form-group" style="margin:0;"><label>Points</label><input id="sens-steps" class="form-control" type="number" min="3" max="25" value="11" /></div>
+                  <button class="btn btn-sm btn-bordeaux" id="btn-run-sensitivity">▶ Lancer Étude</button>
+                </div>
+                <div class="chart-canvas-wrap" style="height:220px;"><canvas id="chart-dwsim-sensitivity"></canvas></div>
+              </div>
+
+              <div class="card-beige">
+                <h4 style="margin:0 0 8px; color:var(--bordeaux);">2. Optimiseur Flowsheet & Enveloppe P-T</h4>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:end; margin-bottom:10px;">
+                  <div class="form-group" style="flex:1; margin:0;">
+                    <label>Fonction Objectif (Contrainte MgCl₂ ≤ limite)</label>
+                    <select id="opt-objective" class="form-control">
+                      <option value="max_kcl_yield">Maximiser Rendement KCl (%)</option>
+                      <option value="min_specific_energy">Minimiser Énergie Spécifique (kWh/kg)</option>
+                      <option value="max_kcl_flow">Maximiser Production KCl (kg/h)</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-sm btn-bordeaux" id="btn-run-optimizer">⚡ Optimiser</button>
+                </div>
+                <div id="opt-result-box" style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:10px; font-size:12px; margin-bottom:12px;">
+                  Cliquez sur <strong>Optimiser</strong> pour calculer le point opératoire optimal (Purge, Chaudière, CR-203).
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong style="font-size:12px; color:var(--bordeaux-deep);">Utilitaire Enveloppe de Phase / P-T</strong>
+                  <button class="btn btn-sm" id="btn-run-envelope">Tracer P-T (Courant sélectionné)</button>
+                </div>
+                <div class="chart-canvas-wrap" style="height:175px;"><canvas id="chart-dwsim-envelope"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MDI 6 : Rapport Flowsheet -->
+          <div class="dwsim-mdi-pane" id="mdi-report" style="padding:14px; overflow:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong style="color:var(--bordeaux-deep);">Rapport d'Ingénierie DWSIM — Bilan Global Procédé G02</strong>
+              <button class="btn btn-sm btn-bordeaux" id="btn-download-report">⬇ Télécharger Rapport (.txt)</button>
+            </div>
+            <pre id="dwsim-report-text" style="background:var(--white-warm); border:1px solid var(--border); border-radius:8px; padding:14px; font-family:Consolas, monospace; font-size:12px; white-space:pre-wrap; margin:0;"></pre>
+          </div>
+
+          <!-- Dock inférieur DWSIM (Messages, Watch Window, Convergence) -->
+          <div class="dwsim-bottom-dock">
+            <div class="dwsim-dock-tabs">
+              <button class="dwsim-dock-tab active" data-dock="dock-console">Messages Solveur</button>
+              <button class="dwsim-dock-tab" data-dock="dock-watch">Watch Window (Espion)</button>
+              <button class="dwsim-dock-tab" data-dock="dock-conv">Convergence S16</button>
+            </div>
+            <div class="dwsim-console" id="dock-console">
+              <div id="dwsim-console-log"></div>
+            </div>
+            <div class="dwsim-console" id="dock-watch" style="display:none;">
+              <div id="dwsim-watch-list">Cliquez sur "📌 Suivre (Watch)" dans l'inspecteur d'un courant ou équipement pour l'épingler ici.</div>
+            </div>
+            <div class="dwsim-console" id="dock-conv" style="display:none; height:145px;">
+              <canvas id="chart-convergence" style="width:100%; height:100%;"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inspecteur DWSIM à droite -->
+        <aside class="dwsim-inspector">
+          <div class="inspector-tabs">
+            <button class="inspector-tab active" data-itab="itab-props">Propriétés</button>
+            <button class="inspector-tab" data-itab="itab-reactions">Param. Thermo</button>
+            <button class="inspector-tab" data-itab="itab-db">Scénarios</button>
+          </div>
+
+          <div class="inspector-body" id="itab-props">
+            <div id="dwsim-selected-inspector"></div>
+          </div>
+
+          <div class="inspector-body" id="itab-reactions" style="display:none;">
+            <h4 style="margin:0 0 8px; color:var(--bordeaux);">Paramètres Thermodynamiques & Solubilité</h4>
+            <div class="card-beige" style="margin-bottom:12px;">
+              <div class="param-row">
+                <div class="param-label"><span>Facteur Ksp Halite (NaCl)</span><span id="val-halite_ksp_scale"></span></div>
+                <div class="param-input-wrap">
+                  <input type="range" data-param="halite_ksp_scale" min="0.7" max="1.3" step="0.02" />
+                  <input type="number" data-param="halite_ksp_scale" min="0.5" max="1.5" step="0.02" />
+                </div>
+              </div>
+              <div class="param-row">
+                <div class="param-label"><span>Facteur Ksp Sylvite (KCl)</span><span id="val-sylvite_ksp_scale"></span></div>
+                <div class="param-input-wrap">
+                  <input type="range" data-param="sylvite_ksp_scale" min="0.7" max="1.3" step="0.02" />
+                  <input type="number" data-param="sylvite_ksp_scale" min="0.5" max="1.5" step="0.02" />
+                </div>
+              </div>
+              <div class="param-row">
+                <div class="param-label"><span>Seuil Alerte Carnallite (% MgCl₂)</span><span id="val-carnallite_limit_mgcl2_pct"></span></div>
+                <div class="param-input-wrap">
+                  <input type="range" data-param="carnallite_limit_mgcl2_pct" min="6" max="16" step="0.5" />
+                  <input type="number" data-param="carnallite_limit_mgcl2_pct" min="5" max="20" step="0.5" />
+                </div>
+              </div>
+            </div>
+            <h4 style="margin:0 0 8px; color:var(--bordeaux);">Équilibres Rapides</h4>
+            <div id="reactions-editor-list"></div>
+          </div>
+
+          <div class="inspector-body" id="itab-db" style="display:none;">
+            <h4 style="margin:0 0 8px; color:var(--bordeaux);">Composés SQLite</h4>
+            <div id="compounds-db-list"></div>
+            <h4 style="margin:14px 0 8px; color:var(--bordeaux);">Scénarios Enregistrés</h4>
+            <div id="scenarios-db-list"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Menu contextuel clic-droit DWSIM -->
+    <div id="dwsim-context-menu" class="dwsim-context-menu"></div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 3 : GRAND DASHBOARD DYNAMIQUE
+       ========================================================= -->
+  <main id="page-dashboard" class="page">
+    <div class="dashboard-layout">
+      <aside class="controls-sidebar">
+        <div class="control-group">
+          <h4>Scénario & Simulation</h4>
+          <select id="scenario-select" class="input-field" style="margin-bottom:8px; width:100%;"></select>
+          <div style="display:flex; gap:6px; margin-bottom:6px;">
+            <button class="btn btn-sm btn-bordeaux" id="btn-dash-run" style="flex:1;">▶ Lancer la simulation</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm" id="btn-reset-nominal" style="flex:1;">Données PFD G02</button>
+            <button class="btn btn-sm" id="btn-run-phreeqc-dash" style="flex:1;">Vérifier PHREEQC</button>
+          </div>
+          <label style="display:flex; gap:6px; align-items:center; font-size:11.5px; margin-top:8px;">
+            <input type="checkbox" id="chk-autocalc" checked /> Recalcul automatique à chaque modification
+          </label>
+          <div id="dash-solver-status" class="param-note" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="control-group">
+          <h4>Alimentation Saumure (S1)</h4>
+          <div class="param-note">Eau (calculée) : <strong id="calc-s1-water">0,760</strong></div>
+          <div class="param-row">
+            <div class="param-label"><span>Débit massique S1 (kg/h)</span><span id="val-s1_mass_flow_kgh"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s1_mass_flow_kgh" min="3000" max="25000" step="100" />
+              <input type="number" data-param="s1_mass_flow_kgh" min="1000" max="100000" step="100" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Température S1 (°C)</span><span id="val-s1_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s1_temp_c" min="10" max="60" step="0.5" />
+              <input type="number" data-param="s1_temp_c" min="5" max="80" step="0.5" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Pression S1 (bar)</span><span id="val-s1_pressure_bar"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s1_pressure_bar" min="0.8" max="3" step="0.001" />
+              <input type="number" data-param="s1_pressure_bar" min="0.5" max="10" step="0.001" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Fraction NaCl (w)</span><span id="val-s1_w_nacl"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s1_w_nacl" min="0.05" max="0.25" step="0.005" />
+              <input type="number" data-param="s1_w_nacl" min="0.01" max="0.3" step="0.005" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Fraction KCl (w)</span><span id="val-s1_w_kcl"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s1_w_kcl" min="0.02" max="0.16" step="0.005" />
+              <input type="number" data-param="s1_w_kcl" min="0.01" max="0.25" step="0.005" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Fraction MgCl₂ (w)</span><span id="val-s1_w_mgcl2"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s1_w_mgcl2" min="0.001" max="0.035" step="0.001" />
+              <input type="number" data-param="s1_w_mgcl2" min="0.0005" max="0.08" step="0.001" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h4>Recyclage S16 — estimation initiale</h4>
+          <div class="param-note">Eau S16 (calculée) : <strong id="calc-s16-water">0,7029</strong> · valeur de départ du solveur (tear stream), le résultat convergé n'en dépend pas</div>
+          <div class="param-row">
+            <div class="param-label"><span>Débit S16 estimé (kg/h)</span><span id="val-s16_guess_flow_kgh"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s16_guess_flow_kgh" min="0" max="20000" step="50" />
+              <input type="number" data-param="s16_guess_flow_kgh" min="0" max="200000" step="50" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>w NaCl S16</span><span id="val-s16_guess_w_nacl"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s16_guess_w_nacl" min="0" max="0.25" step="0.0001" />
+              <input type="number" data-param="s16_guess_w_nacl" min="0" max="0.3" step="0.0001" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>w KCl S16</span><span id="val-s16_guess_w_kcl"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s16_guess_w_kcl" min="0" max="0.2" step="0.0001" />
+              <input type="number" data-param="s16_guess_w_kcl" min="0" max="0.25" step="0.0001" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>w MgCl₂ S16</span><span id="val-s16_guess_w_mgcl2"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s16_guess_w_mgcl2" min="0" max="0.2" step="0.0001" />
+              <input type="number" data-param="s16_guess_w_mgcl2" min="0" max="0.25" step="0.0001" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Température S16 (°C)</span><span id="val-s16_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s16_temp_c" min="10" max="40" step="0.5" />
+              <input type="number" data-param="s16_temp_c" min="5" max="60" step="0.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h4>Pompes P-100 / P-202 / P-203</h4>
+          <div class="param-row">
+            <div class="param-label"><span>Pression de refoulement (bar)</span><span id="val-pump_outlet_bar"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="pump_outlet_bar" min="1.2" max="6" step="0.1" />
+              <input type="number" data-param="pump_outlet_bar" min="1.2" max="10" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Rendement η (%)</span><span id="val-pump_efficiency_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="pump_efficiency_pct" min="35" max="95" step="1" />
+              <input type="number" data-param="pump_efficiency_pct" min="35" max="95" step="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h4>Évaporation Triple Effet & Chaudière</h4>
+          <div class="param-row">
+            <div class="param-label"><span>Mode chaudière S20</span><span id="val-boiler_mode"></span></div>
+            <select data-param="boiler_mode" class="input-field" style="width:100%;">
+              <option value="0">Puissance imposée (PFD)</option>
+              <option value="1">ADJ : calculée pour MgCl₂ S14 = consigne</option>
+            </select>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Consigne ADJ MgCl₂ S14 (%)</span><span id="val-adj_mgcl2_target_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="adj_mgcl2_target_pct" min="4" max="14" step="0.1" />
+              <input type="number" data-param="adj_mgcl2_target_pct" min="2" max="20" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Puissance Chaudière S20 (MW)</span><span id="val-boiler_power_mw"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="boiler_power_mw" min="0.8" max="4.5" step="0.01" />
+              <input type="number" data-param="boiler_power_mw" min="0.4" max="15" step="0.01" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Pression vapeur S20 (bar, sat.)</span><span id="val-boiler_steam_pressure_bar"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="boiler_steam_pressure_bar" min="1.2" max="6" step="0.1" />
+              <input type="number" data-param="boiler_steam_pressure_bar" min="1.2" max="10" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Temp. EV-103 / 3e effet (°C)</span><span id="val-ev103_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="ev103_temp_c" min="45" max="72" step="1" />
+              <input type="number" data-param="ev103_temp_c" min="40" max="80" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Pression EV-103 (kPa)</span><span id="val-ev103_pressure_kpa"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="ev103_pressure_kpa" min="5" max="30" step="0.1" />
+              <input type="number" data-param="ev103_pressure_kpa" min="3" max="60" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Temp. EV-102 / 2e effet (°C)</span><span id="val-ev102_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="ev102_temp_c" min="65" max="92" step="1" />
+              <input type="number" data-param="ev102_temp_c" min="50" max="98" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Pression EV-102 (kPa)</span><span id="val-ev102_pressure_kpa"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="ev102_pressure_kpa" min="15" max="60" step="0.1" />
+              <input type="number" data-param="ev102_pressure_kpa" min="4" max="100" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Temp. EV-101 / 1er effet (°C)</span><span id="val-ev101_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="ev101_temp_c" min="85" max="115" step="1" />
+              <input type="number" data-param="ev101_temp_c" min="70" max="125" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Pression EV-101 (kPa)</span><span id="val-ev101_pressure_kpa"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="ev101_pressure_kpa" min="35" max="120" step="0.1" />
+              <input type="number" data-param="ev101_pressure_kpa" min="5" max="200" step="0.1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h4>Préchauffeur HX-101 & Vapeurs V4</h4>
+          <div class="param-row">
+            <div class="param-label"><span>T sortie S3 (°C)</span><span id="val-hx101_outlet_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="hx101_outlet_temp_c" min="30" max="65" step="0.5" />
+              <input type="number" data-param="hx101_outlet_temp_c" min="20" max="90" step="0.5" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Pression V4 / VP-201 (kPa)</span><span id="val-v4_pressure_kpa"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="v4_pressure_kpa" min="8" max="30" step="0.1" />
+              <input type="number" data-param="v4_pressure_kpa" min="5" max="50" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Condensat V4 renvoyé en appoint (%)</span><span id="val-cond_return_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cond_return_pct" min="0" max="100" step="1" />
+              <input type="number" data-param="cond_return_pct" min="0" max="100" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Part du retour vers CR-201 (%)</span><span id="val-cond_return_cr201_share_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cond_return_cr201_share_pct" min="0" max="100" step="1" />
+              <input type="number" data-param="cond_return_cr201_share_pct" min="0" max="100" step="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h4>Cristallisation (3 Étages) & Appoint</h4>
+          <div class="param-row">
+            <div class="param-label"><span>Temp. CR-201 (°C)</span><span id="val-cr201_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr201_temp_c" min="60" max="90" step="1" />
+              <input type="number" data-param="cr201_temp_c" min="55" max="95" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Pression CR-201 (kPa)</span><span id="val-cr201_pressure_kpa"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr201_pressure_kpa" min="10" max="60" step="0.1" />
+              <input type="number" data-param="cr201_pressure_kpa" min="5" max="100" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Temp. CR-202 (°C)</span><span id="val-cr202_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr202_temp_c" min="35" max="65" step="1" />
+              <input type="number" data-param="cr202_temp_c" min="30" max="75" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Pression CR-202 (kPa)</span><span id="val-cr202_pressure_kpa"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr202_pressure_kpa" min="3" max="25" step="0.1" />
+              <input type="number" data-param="cr202_pressure_kpa" min="2" max="50" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Temp. CR-203 (°C)</span><span id="val-cr203_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr203_temp_c" min="10" max="40" step="1" />
+              <input type="number" data-param="cr203_temp_c" min="5" max="45" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Pression CR-203 (kPa)</span><span id="val-cr203_pressure_kpa"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr203_pressure_kpa" min="80" max="150" step="0.1" />
+              <input type="number" data-param="cr203_pressure_kpa" min="50" max="300" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Eau d'appoint S9 (kg/h)</span><span id="val-s9_makeup_water_kgh"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s9_makeup_water_kgh" min="0" max="500" step="1" />
+              <input type="number" data-param="s9_makeup_water_kgh" min="0" max="5000" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Température S9 (°C)</span><span id="val-s9_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="s9_temp_c" min="10" max="40" step="0.5" />
+              <input type="number" data-param="s9_temp_c" min="5" max="60" step="0.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h4>Séparation, Purge & Séchage</h4>
+          <div class="param-row">
+            <div class="param-label"><span>Taux de Purge SPL-101 (%)</span><span id="val-purge_fraction_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="purge_fraction_pct" min="2" max="30" step="0.01" />
+              <input type="number" data-param="purge_fraction_pct" min="1" max="60" step="0.01" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Lavage S17 (% du NaCl)</span><span id="val-nacl_wash_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="nacl_wash_pct" min="0" max="10" step="0.5" />
+              <input type="number" data-param="nacl_wash_pct" min="0" max="20" step="0.5" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Humidité gâteau KCl S13 (%)</span><span id="val-centrifuge_moisture_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="centrifuge_moisture_pct" min="1" max="10" step="0.1" />
+              <input type="number" data-param="centrifuge_moisture_pct" min="0.5" max="20" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>T sortie KCl sec S19 (°C)</span><span id="val-dryer_outlet_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="dryer_outlet_temp_c" min="50" max="130" step="1" />
+              <input type="number" data-param="dryer_outlet_temp_c" min="30" max="200" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Humidité résiduelle S19 (%)</span><span id="val-dryer_residual_moisture_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="dryer_residual_moisture_pct" min="0" max="2" step="0.05" />
+              <input type="number" data-param="dryer_residual_moisture_pct" min="0" max="5" step="0.05" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>T air chaud entrée D-201 (°C)</span><span id="val-dryer_air_in_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="dryer_air_in_temp_c" min="80" max="250" step="1" />
+              <input type="number" data-param="dryer_air_in_temp_c" min="60" max="400" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>T air sortie D-201 (°C)</span><span id="val-dryer_air_out_temp_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="dryer_air_out_temp_c" min="40" max="150" step="1" />
+              <input type="number" data-param="dryer_air_out_temp_c" min="30" max="300" step="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h4>Utilités Eau de Refroidissement</h4>
+          <div class="param-row">
+            <div class="param-label"><span>C-101 : eau entrée (°C)</span><span id="val-c101_cw_in_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="c101_cw_in_c" min="10" max="35" step="0.5" />
+              <input type="number" data-param="c101_cw_in_c" min="5" max="40" step="0.5" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>C-101 : eau sortie (°C)</span><span id="val-c101_cw_out_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="c101_cw_out_c" min="15" max="50" step="0.5" />
+              <input type="number" data-param="c101_cw_out_c" min="8" max="60" step="0.5" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>CR-203 : eau entrée (°C)</span><span id="val-cr203_cw_in_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr203_cw_in_c" min="5" max="25" step="0.5" />
+              <input type="number" data-param="cr203_cw_in_c" min="2" max="30" step="0.5" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>CR-203 : eau sortie (°C)</span><span id="val-cr203_cw_out_c"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr203_cw_out_c" min="8" max="30" step="0.5" />
+              <input type="number" data-param="cr203_cw_out_c" min="3" max="40" step="0.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h4>Hypothèses de Dimensionnement</h4>
+          <div class="param-row">
+            <div class="param-label"><span>U EV-101 (W/m²·K)</span><span id="val-u_ev101_w_m2k"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="u_ev101_w_m2k" min="500" max="4000" step="50" />
+              <input type="number" data-param="u_ev101_w_m2k" min="50" max="10000" step="50" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>U EV-102 (W/m²·K)</span><span id="val-u_ev102_w_m2k"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="u_ev102_w_m2k" min="500" max="4000" step="50" />
+              <input type="number" data-param="u_ev102_w_m2k" min="50" max="10000" step="50" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>U EV-103 (W/m²·K)</span><span id="val-u_ev103_w_m2k"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="u_ev103_w_m2k" min="500" max="4000" step="50" />
+              <input type="number" data-param="u_ev103_w_m2k" min="50" max="10000" step="50" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>U HX-101 (W/m²·K)</span><span id="val-u_hx101_w_m2k"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="u_hx101_w_m2k" min="300" max="3000" step="50" />
+              <input type="number" data-param="u_hx101_w_m2k" min="50" max="10000" step="50" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>U C-101 (W/m²·K)</span><span id="val-u_c101_w_m2k"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="u_c101_w_m2k" min="500" max="5000" step="50" />
+              <input type="number" data-param="u_c101_w_m2k" min="50" max="10000" step="50" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>U CR-203 (W/m²·K)</span><span id="val-u_cr203_w_m2k"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="u_cr203_w_m2k" min="150" max="1500" step="10" />
+              <input type="number" data-param="u_cr203_w_m2k" min="50" max="10000" step="10" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>K Souders-Brown évap. (m/s)</span><span id="val-evap_ksb_m_s"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="evap_ksb_m_s" min="0.02" max="0.15" step="0.005" />
+              <input type="number" data-param="evap_ksb_m_s" min="0.01" max="0.3" step="0.005" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>H/D corps évaporateur</span><span id="val-evap_hd_ratio"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="evap_hd_ratio" min="1.5" max="6" step="0.1" />
+              <input type="number" data-param="evap_hd_ratio" min="1" max="8" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Temps de séjour cristalliseurs (h)</span><span id="val-cr_residence_h"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr_residence_h" min="0.25" max="4" step="0.05" />
+              <input type="number" data-param="cr_residence_h" min="0.1" max="12" step="0.05" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>H/D cristalliseurs</span><span id="val-cr_hd_ratio"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr_hd_ratio" min="0.8" max="3" step="0.1" />
+              <input type="number" data-param="cr_hd_ratio" min="0.6" max="4" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Agitation (kW/m³)</span><span id="val-cr_agitation_kw_m3"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="cr_agitation_kw_m3" min="0.05" max="1.5" step="0.01" />
+              <input type="number" data-param="cr_agitation_kw_m3" min="0.02" max="3" step="0.01" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Temps de séjour D-201 (min)</span><span id="val-dryer_residence_min"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="dryer_residence_min" min="5" max="60" step="1" />
+              <input type="number" data-param="dryer_residence_min" min="2" max="180" step="1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Taux de remplissage D-201 (%)</span><span id="val-dryer_fill_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="dryer_fill_pct" min="5" max="25" step="0.5" />
+              <input type="number" data-param="dryer_fill_pct" min="3" max="30" step="0.5" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>L/D sécheur</span><span id="val-dryer_ld_ratio"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="dryer_ld_ratio" min="3" max="10" step="0.5" />
+              <input type="number" data-param="dryer_ld_ratio" min="2" max="12" step="0.5" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Vitesse liquide conduites (m/s)</span><span id="val-liquid_velocity_m_s"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="liquid_velocity_m_s" min="0.5" max="3" step="0.1" />
+              <input type="number" data-param="liquid_velocity_m_s" min="0.3" max="5" step="0.1" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Vitesse vapeur conduites (m/s)</span><span id="val-vapor_velocity_m_s"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="vapor_velocity_m_s" min="10" max="40" step="1" />
+              <input type="number" data-param="vapor_velocity_m_s" min="5" max="60" step="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h4>Modèle Thermodynamique</h4>
+          <div class="param-row">
+            <div class="param-label"><span>Facteur Ksp Halite</span><span id="val-halite_ksp_scale"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="halite_ksp_scale" min="0.7" max="1.3" step="0.01" />
+              <input type="number" data-param="halite_ksp_scale" min="0.5" max="1.5" step="0.01" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Facteur Ksp Sylvite</span><span id="val-sylvite_ksp_scale"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="sylvite_ksp_scale" min="0.7" max="1.3" step="0.01" />
+              <input type="number" data-param="sylvite_ksp_scale" min="0.5" max="1.5" step="0.01" />
+            </div>
+          </div>
+          <div class="param-row">
+            <div class="param-label"><span>Seuil carnallite MgCl₂ (%)</span><span id="val-carnallite_limit_mgcl2_pct"></span></div>
+            <div class="param-input-wrap">
+              <input type="range" data-param="carnallite_limit_mgcl2_pct" min="6" max="16" step="0.5" />
+              <input type="number" data-param="carnallite_limit_mgcl2_pct" min="5" max="20" step="0.5" />
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+      <section>
+        <div id="dash-alert-container"></div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Comparaison Simulation ↔ PFD G02 (cas nominal)</h3>
+              <span class="card-sub">Valeurs du PFD vs résultats du solveur pour les entrées actuelles</span>
+            </div>
+            <span class="pill bordeaux" id="pfd-compare-badge"></span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="pfd-compare-table">
+              <thead><tr><th>Grandeur</th><th>PFD</th><th>Simulation</th><th>Écart</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Dimensionnement des Équipements</h3>
+              <span class="card-sub">Recalculé à chaque simulation à partir des débits, charges thermiques et hypothèses (barre latérale)</span>
+            </div>
+            <button class="btn btn-sm btn-bordeaux" id="btn-export-sizing">Exporter CSV</button>
+          </div>
+          <div class="kpi-grid" id="sizing-summary"></div>
+          <div class="sizing-tabs">
+            <button class="btn btn-sm active" data-sizing-tab="detail">Détail par équipement</button>
+            <button class="btn btn-sm" data-sizing-tab="lines">Diamètres de conduites</button>
+          </div>
+          <div class="table-scroll" id="sizing-detail-wrap">
+            <table class="data-table" id="sizing-table">
+              <thead><tr><th>Équipement</th><th>Paramètre</th><th>Valeur</th><th>Unité</th><th>Base de calcul</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-scroll" id="sizing-lines-wrap" style="display:none;">
+            <table class="data-table" id="sizing-lines-table">
+              <thead><tr><th>Courant</th><th>Phase</th><th>Débit (kg/h)</th><th>ρ (kg/m³)</th><th>Q (m³/h)</th><th>v (m/s)</th><th>D intérieur (mm)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Évaporation Triple Effet & Précipitation NaCl</h3>
+              <span class="card-sub">EV-103 → EV-102 → EV-101 (kg/h)</span>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="chart-evap"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Cristallisation Fractionnée KCl (3 Étages)</h3>
+              <span class="card-sub">CR-201 → CR-202 → CR-203 (kg/h & T°C)</span>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="chart-cryst"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Profil Température & Pression du Procédé</h3>
+              <span class="card-sub">S1 → MIX → HX → EV-103..101 → CR-201..203</span>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="chart-profile"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Bilan Énergétique par Opération Unitaire</h3>
+              <span class="card-sub">Puissances thermiques & électriques (kW)</span>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="chart-energy"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Tableau Dynamique Complet des Courants du Procédé (S1 – S20, V1 – V4)</h3>
+              <span class="card-sub">Recalculé en temps réel après convergence du recyclage S16</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="text" id="stream-filter" class="input-field" style="width:180px;" placeholder="Filtrer (ex: S14, EV, V1)..." />
+              <button class="btn btn-sm btn-bordeaux" id="btn-export-csv">Exporter CSV</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="streams-table">
+              <thead>
+                <tr>
+                  <th>Tag</th><th>Désignation</th><th>Phase</th><th>Débit (kg/h)</th>
+                  <th>T (°C)</th><th>P (kPa)</th><th>% Eau</th><th>% NaCl</th>
+                  <th>% KCl</th><th>% MgCl₂</th><th>Densité</th><th>Cp</th><th>Enthalpie</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 4 : COURBES DE SOLUBILITÉ
+       ========================================================= -->
+  <main id="page-solubility" class="page">
+    <div class="card" style="margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2 class="card-title" style="font-size:17px;">Diagrammes & Courbes de Solubilité (NaCl – KCl – MgCl₂ – H₂O)</h2>
+        <span class="card-sub">Les points du procédé actuel (S2 → EV-103..101 → CR-201..203) sont superposés dynamiquement.</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="pill bordeaux">MgCl₂ eau-mère S14 : <strong id="sol-mgcl2-badge">10.0 %</strong></span>
+        <button class="btn btn-sm btn-bordeaux" id="btn-refresh-solubility">Actualiser avec PHREEQC</button>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Solubilité Binaire S(T) (0 – 120 °C) & Saumure Mère</h3>
+          <span class="card-sub">g sel / 100 g H₂O · Effet thermique opposé NaCl vs KCl</span>
+        </div>
+        <div class="chart-canvas-wrap tall"><canvas id="chart-sol-binary"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Diagramme Ternaire Isotherme NaCl – KCl – H₂O</h3>
+          <span class="card-sub">Isothermes 25°C, 50°C, 75°C, 100°C + Trajectoire du Procédé</span>
+        </div>
+        <div class="chart-canvas-wrap tall"><canvas id="chart-sol-ternary"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-grid" style="margin-top:14px;">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Effet de MgCl₂ (Relargage) & Limite Carnallite</h3>
+          <span class="card-sub">Solubilité de KCl (25°C / 75°C) et NaCl (100°C) vs % MgCl₂</span>
+        </div>
+        <div class="chart-canvas-wrap"><canvas id="chart-sol-mg"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Points de Trajectoire du Procédé Actuel</h3>
+          <span class="card-sub">Comparaison concentrations en g / 100 g H₂O</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="trajectory-table">
+            <thead>
+              <tr>
+                <th>Étage</th><th>T (°C)</th><th>NaCl (g/100g H₂O)</th><th>KCl (g/100g H₂O)</th><th>MgCl₂ (g/100g H₂O)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 5 : ÉTUDE DES OPÉRATIONS UNITAIRES DWSIM (Three.js 3D)
+       ========================================================= -->
+  <main id="page-unitops" class="page">
+    <div class="card" style="margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 class="card-title" style="font-size:17px;">Étude Complète des Opérations Unitaires DWSIM & Modèles 3D PBR</h2>
+        <span class="card-sub">Principe physique, équations de bilan, paramètres DWSIM et modèle 3D photoréaliste pour chaque opération</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <select id="unitop-cat-filter" class="input-field" style="width:230px;"></select>
+        <button class="btn btn-sm" id="btn-back-dashboard">← Retour Dashboard</button>
+      </div>
+    </div>
+
+    <div class="unitops-layout">
+      <div class="unitops-list" id="unitops-list"></div>
+
+      <div class="card" id="unitop-detail-card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="unitop-title">Sélectionnez une opération unitaire</h3>
+            <span class="card-sub" id="unitop-subtitle"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm" id="btn-toggle-3d-pause">⏸ Pause 3D</button>
+            <button class="btn btn-sm btn-ursina" id="btn-open-op-ursina">🧊 Ouvrir dans Ursina 3D</button>
+          </div>
+        </div>
+
+        <div class="viewport-3d-wrap">
+          <canvas id="unitop-3d-canvas"></canvas>
+          <div class="viewport-3d-overlay">
+            <span class="pill bordeaux" id="unitop-3d-badge">Three.js WebGL PBR · Glisser pour tourner 360°</span>
+            <span class="pill solid" id="unitop-tags-badge"></span>
+          </div>
+        </div>
+
+        <div class="charts-grid" style="margin-bottom:0;">
+          <div class="card-beige">
+            <h4 style="margin:0 0 8px; color:var(--bordeaux);">Principe Physique & Thermodynamique</h4>
+            <p id="unitop-principle" style="margin:0 0 12px; font-size:13px;"></p>
+            <h4 style="margin:0 0 8px; color:var(--sage);">Rôle dans le Procédé KCl (G02)</h4>
+            <p id="unitop-role" style="margin:0; font-size:13px;"></p>
+          </div>
+          <div class="card-beige">
+            <h4 style="margin:0 0 8px; color:var(--bordeaux);">Équations Fondamentales</h4>
+            <div id="unitop-equations"></div>
+            <h4 style="margin:12px 0 8px; color:var(--bordeaux);">Paramètres Clés dans DWSIM</h4>
+            <ul id="unitop-params" style="margin:0; padding-left:18px; font-size:12.5px;"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODAL : URSINA POUR LA 3D + PHREEQPYTHON
+       ========================================================= -->
+  <div class="modal-backdrop" id="ursina-modal">
+    <div class="modal-box">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" style="font-size:18px;">Ursina pour la 3D + phreeqpython — Simulation Complète du Procédé</h2>
+          <span class="card-sub">Modèle d'équilibre ionique Pitzer (PHREEQC) couplé au jumeau 3D industriel du procédé G02</span>
+        </div>
+        <button class="btn btn-sm" id="btn-close-ursina-modal">✕ Fermer</button>
+      </div>
+
+      <div id="ursina-status-banner" class="alert-banner alert-ok"></div>
+
+      <div class="viewport-3d-wrap" style="height:390px;">
+        <canvas id="plant-3d-modal-canvas"></canvas>
+        <div class="viewport-3d-overlay">
+          <span class="pill bordeaux">Usine 3D Temps Réel (Three.js PBR) · Orbite 360°</span>
+          <button class="btn btn-sm btn-ursina" id="btn-relaunch-ursina-win">🚀 Lancer fenêtre Ursina Engine</button>
+        </div>
+      </div>
+
+      <h4 style="margin:10px 0 8px; color:var(--bordeaux);">Résultats Équilibre Ionique & Indices de Saturation (PHREEQC / Pitzer)</h4>
+      <div class="table-scroll">
+        <table class="data-table" id="phreeqc-table">
+          <thead>
+            <tr>
+              <th>Étage</th><th>Description</th><th>T (°C)</th><th>Force Ionique I</th>
+              <th>SI Halite</th><th>SI Sylvite</th><th>SI Carnallite</th><th>SI Bischofite</th><th>Précip. NaCl / KCl</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script src="./charts.js"></script>
+  <script src="./dwsim_canvas.js"></script>
+  <script type="module" src="./plant_3d.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

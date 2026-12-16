@@ -1,0 +1,2102 @@
+{
+  "inputs": {
+    "s1_mass_flow_kgh": 10000.0,
+    "s1_temp_c": 25.0,
+    "s1_pressure_bar": 1.013,
+    "s1_w_nacl": 0.175,
+    "s1_w_kcl": 0.06,
+    "s1_w_mgcl2": 0.005,
+    "s16_guess_flow_kgh": 5228.0,
+    "s16_guess_w_nacl": 0.1158,
+    "s16_guess_w_kcl": 0.0814,
+    "s16_guess_w_mgcl2": 0.1,
+    "s16_temp_c": 25.0,
+    "pump_outlet_bar": 2.0,
+    "pump_efficiency_pct": 75.0,
+    "ev103_temp_c": 60.0,
+    "ev103_pressure_kpa": 14.2,
+    "ev102_temp_c": 80.0,
+    "ev102_pressure_kpa": 32.8,
+    "ev101_temp_c": 100.0,
+    "ev101_pressure_kpa": 65.5,
+    "boiler_power_mw": 1.93,
+    "boiler_steam_pressure_bar": 2.0,
+    "boiler_mode": 0.0,
+    "adj_mgcl2_target_pct": 10.0,
+    "hx101_outlet_temp_c": 47.0,
+    "v4_pressure_kpa": 16.0,
+    "cond_return_pct": 100.0,
+    "cond_return_cr201_share_pct": 55.0,
+    "s9_makeup_water_kgh": 106.0,
+    "s9_temp_c": 25.0,
+    "nacl_wash_pct": 4.0,
+    "cr201_temp_c": 75.0,
+    "cr201_pressure_kpa": 25.3,
+    "cr202_temp_c": 50.0,
+    "cr202_pressure_kpa": 8.3,
+    "cr203_temp_c": 25.0,
+    "cr203_pressure_kpa": 101.325,
+    "purge_fraction_pct": 8.73,
+    "centrifuge_moisture_pct": 3.5,
+    "dryer_outlet_temp_c": 95.0,
+    "dryer_residual_moisture_pct": 0.2,
+    "dryer_air_in_temp_c": 150.0,
+    "dryer_air_out_temp_c": 85.0,
+    "c101_cw_in_c": 20.0,
+    "c101_cw_out_c": 32.0,
+    "cr203_cw_in_c": 15.0,
+    "cr203_cw_out_c": 22.0,
+    "u_ev101_w_m2k": 2000.0,
+    "u_ev102_w_m2k": 1800.0,
+    "u_ev103_w_m2k": 1500.0,
+    "u_hx101_w_m2k": 1200.0,
+    "u_c101_w_m2k": 2500.0,
+    "u_cr203_w_m2k": 500.0,
+    "evap_ksb_m_s": 0.07,
+    "evap_hd_ratio": 3.0,
+    "cr_residence_h": 1.5,
+    "cr_hd_ratio": 1.5,
+    "cr_agitation_kw_m3": 0.3,
+    "dryer_residence_min": 20.0,
+    "dryer_fill_pct": 12.0,
+    "dryer_ld_ratio": 5.0,
+    "liquid_velocity_m_s": 1.5,
+    "vapor_velocity_m_s": 25.0,
+    "thermo_model": "PHREEQC Pitzer + Extended UNIQUAC",
+    "halite_ksp_scale": 1.0,
+    "sylvite_ksp_scale": 1.0,
+    "carnallite_limit_mgcl2_pct": 10.0
+  },
+  "converged": true,
+  "iterations": 6,
+  "convergence_history": [
+    {
+      "iter": 1,
+      "error": 0.015429311,
+      "s16_flow_kgh": 5197.74,
+      "kcl_s19_kgh": 535.63,
+      "mgcl2_s14_pct": 10.058
+    },
+    {
+      "iter": 2,
+      "error": 0.001001718,
+      "s16_flow_kgh": 5220.86,
+      "kcl_s19_kgh": 556.2,
+      "mgcl2_s14_pct": 10.012
+    },
+    {
+      "iter": 3,
+      "error": 5.1521e-05,
+      "s16_flow_kgh": 5179.54,
+      "kcl_s19_kgh": 557.13,
+      "mgcl2_s14_pct": 10.092
+    },
+    {
+      "iter": 4,
+      "error": 2.6993e-05,
+      "s16_flow_kgh": 5178.57,
+      "kcl_s19_kgh": 557.15,
+      "mgcl2_s14_pct": 10.094
+    },
+    {
+      "iter": 5,
+      "error": 1.4449e-05,
+      "s16_flow_kgh": 5178.05,
+      "kcl_s19_kgh": 557.16,
+      "mgcl2_s14_pct": 10.095
+    },
+    {
+      "iter": 6,
+      "error": 7.734e-06,
+      "s16_flow_kgh": 5177.77,
+      "kcl_s19_kgh": 557.17,
+      "mgcl2_s14_pct": 10.096
+    }
+  ],
+  "calibration": {
+    "eta1": 1.0146,
+    "eta2": 1.0129,
+    "eta3": 1.0071,
+    "k_flash": 1.3006
+  },
+  "kpis": {
+    "kcl_s19_kgh": 558.3,
+    "kcl_solid_kgh": 557.2,
+    "kcl_yield_pct": 92.86,
+    "kcl_purity_pct": 99.8,
+    "nacl_s7_kgh": 1698.3,
+    "nacl_yield_pct": 97.04,
+    "nacl_purity_pct": 100.0,
+    "purge_s15_kgh": 495.3,
+    "recycle_s16_kgh": 5177.8,
+    "mgcl2_s14_pct": 10.1,
+    "total_evap_kgh": 7355.3,
+    "boiler_power_mw": 1.93,
+    "steam_s20_kgh": 3135.6,
+    "steam_economy": 2.35,
+    "total_pump_kw": 1.71,
+    "dryer_duty_kw": 20.19,
+    "condenser_duty_kw": 1399.88,
+    "hx101_duty_kw": 298.7,
+    "cr203_duty_kw": 141.2,
+    "specific_energy_kwh_kg": 3.55,
+    "mass_in_kgh": 10194.1,
+    "mass_out_kgh": 10194.1,
+    "mass_balance_err_pct": 0.001
+  },
+  "pfd_compare": [
+    {
+      "label": "Mélange S2 (kg/h)",
+      "pfd": 15228.0,
+      "sim": 15177.77,
+      "dev_pct": -0.33
+    },
+    {
+      "label": "Vapeur V1 – EV-101 (kg/h)",
+      "pfd": 2810.0,
+      "sim": 2810.37,
+      "dev_pct": 0.01
+    },
+    {
+      "label": "Vapeur V2 – EV-102 (kg/h)",
+      "pfd": 2423.0,
+      "sim": 2423.48,
+      "dev_pct": 0.02
+    },
+    {
+      "label": "Vapeur V3 – EV-103 (kg/h)",
+      "pfd": 2121.0,
+      "sim": 2121.4,
+      "dev_pct": 0.02
+    },
+    {
+      "label": "Évaporation totale (kg/h)",
+      "pfd": 7354.0,
+      "sim": 7355.26,
+      "dev_pct": 0.02
+    },
+    {
+      "label": "NaCl précipité EV-102 (kg/h)",
+      "pfd": 748.0,
+      "sim": 787.43,
+      "dev_pct": 5.27
+    },
+    {
+      "label": "NaCl précipité EV-101 (kg/h)",
+      "pfd": 944.0,
+      "sim": 910.84,
+      "dev_pct": -3.51
+    },
+    {
+      "label": "NaCl solide S7 (kg/h)",
+      "pfd": 1692.0,
+      "sim": 1698.27,
+      "dev_pct": 0.37
+    },
+    {
+      "label": "Vapeurs flashées V4 (kg/h)",
+      "pfd": 468.0,
+      "sim": 464.93,
+      "dev_pct": -0.66
+    },
+    {
+      "label": "KCl CR-201 (kg/h)",
+      "pfd": 115.0,
+      "sim": 106.06,
+      "dev_pct": -7.77
+    },
+    {
+      "label": "KCl CR-202 (kg/h)",
+      "pfd": 229.0,
+      "sim": 239.4,
+      "dev_pct": 4.54
+    },
+    {
+      "label": "KCl CR-203 (kg/h)",
+      "pfd": 215.0,
+      "sim": 211.71,
+      "dev_pct": -1.53
+    },
+    {
+      "label": "KCl produit S19 (kg/h)",
+      "pfd": 559.0,
+      "sim": 557.17,
+      "dev_pct": -0.33
+    },
+    {
+      "label": "Rendement KCl (%)",
+      "pfd": 93.2,
+      "sim": 92.86,
+      "dev_pct": -0.36
+    },
+    {
+      "label": "Purge S15 (kg/h)",
+      "pfd": 500.0,
+      "sim": 495.26,
+      "dev_pct": -0.95
+    },
+    {
+      "label": "Recyclage S16 (kg/h)",
+      "pfd": 5228.0,
+      "sim": 5177.77,
+      "dev_pct": -0.96
+    },
+    {
+      "label": "MgCl2 dans S14 (%)",
+      "pfd": 10.0,
+      "sim": 10.1,
+      "dev_pct": 0.96
+    }
+  ],
+  "sizing": {
+    "rows": [
+      {
+        "equip": "EV-101",
+        "param": "Charge thermique Q",
+        "value": 1930.0,
+        "unit": "kW",
+        "basis": "Condensation Vapeur S20"
+      },
+      {
+        "equip": "EV-101",
+        "param": "ΔT utile (T chauffe − T ébullition)",
+        "value": 20.3,
+        "unit": "°C",
+        "basis": "120.3 − 100.0 °C"
+      },
+      {
+        "equip": "EV-101",
+        "param": "Surface d'échange A",
+        "value": 47.5,
+        "unit": "m²",
+        "basis": "A = Q/(U·ΔT), U = 2000 W/m²K"
+      },
+      {
+        "equip": "EV-101",
+        "param": "Diamètre corps (séparateur)",
+        "value": 0.79,
+        "unit": "m",
+        "basis": "Souders-Brown K = 0.07 m/s"
+      },
+      {
+        "equip": "EV-101",
+        "param": "Hauteur corps",
+        "value": 2.38,
+        "unit": "m",
+        "basis": "H/D = 3.0"
+      },
+      {
+        "equip": "EV-101",
+        "param": "T ébullition calculée Tsat(P)+BPE",
+        "value": 101.7,
+        "unit": "°C",
+        "basis": "Tsat(65.5 kPa) = 88.3 °C ; BPE = 13.4 °C"
+      },
+      {
+        "equip": "EV-102",
+        "param": "Charge thermique Q",
+        "value": 1789.14,
+        "unit": "kW",
+        "basis": "Condensation Vapeur V1"
+      },
+      {
+        "equip": "EV-102",
+        "param": "ΔT utile (T chauffe − T ébullition)",
+        "value": 8.3,
+        "unit": "°C",
+        "basis": "88.3 − 80.0 °C"
+      },
+      {
+        "equip": "EV-102",
+        "param": "Surface d'échange A",
+        "value": 120.4,
+        "unit": "m²",
+        "basis": "A = Q/(U·ΔT), U = 1800 W/m²K"
+      },
+      {
+        "equip": "EV-102",
+        "param": "Diamètre corps (séparateur)",
+        "value": 0.88,
+        "unit": "m",
+        "basis": "Souders-Brown K = 0.07 m/s"
+      },
+      {
+        "equip": "EV-102",
+        "param": "Hauteur corps",
+        "value": 2.64,
+        "unit": "m",
+        "basis": "H/D = 3.0"
+      },
+      {
+        "equip": "EV-102",
+        "param": "T ébullition calculée Tsat(P)+BPE",
+        "value": 81.6,
+        "unit": "°C",
+        "basis": "Tsat(32.8 kPa) = 71.2 °C ; BPE = 10.3 °C"
+      },
+      {
+        "equip": "EV-103",
+        "param": "Charge thermique Q",
+        "value": 1569.98,
+        "unit": "kW",
+        "basis": "Condensation Vapeur V2"
+      },
+      {
+        "equip": "EV-103",
+        "param": "ΔT utile (T chauffe − T ébullition)",
+        "value": 11.2,
+        "unit": "°C",
+        "basis": "71.2 − 60.0 °C"
+      },
+      {
+        "equip": "EV-103",
+        "param": "Surface d'échange A",
+        "value": 93.1,
+        "unit": "m²",
+        "basis": "A = Q/(U·ΔT), U = 1500 W/m²K"
+      },
+      {
+        "equip": "EV-103",
+        "param": "Diamètre corps (séparateur)",
+        "value": 1.01,
+        "unit": "m",
+        "basis": "Souders-Brown K = 0.07 m/s"
+      },
+      {
+        "equip": "EV-103",
+        "param": "Hauteur corps",
+        "value": 3.02,
+        "unit": "m",
+        "basis": "H/D = 3.0"
+      },
+      {
+        "equip": "EV-103",
+        "param": "T ébullition calculée Tsat(P)+BPE",
+        "value": 62.0,
+        "unit": "°C",
+        "basis": "Tsat(14.2 kPa) = 52.9 °C ; BPE = 9.0 °C"
+      },
+      {
+        "equip": "CR-201",
+        "param": "Débit volumique bouillie",
+        "value": 5.05,
+        "unit": "m³/h",
+        "basis": "ρ = 1237 kg/m³"
+      },
+      {
+        "equip": "CR-201",
+        "param": "Volume utile",
+        "value": 7.57,
+        "unit": "m³",
+        "basis": "τ = 1.5 h"
+      },
+      {
+        "equip": "CR-201",
+        "param": "Diamètre",
+        "value": 1.86,
+        "unit": "m",
+        "basis": "H/D = 1.5"
+      },
+      {
+        "equip": "CR-201",
+        "param": "Hauteur liquide",
+        "value": 2.79,
+        "unit": "m",
+        "basis": "cylindre vertical"
+      },
+      {
+        "equip": "CR-201",
+        "param": "Puissance d'agitation",
+        "value": 2.27,
+        "unit": "kW",
+        "basis": "0.3 kW/m³"
+      },
+      {
+        "equip": "CR-202",
+        "param": "Débit volumique bouillie",
+        "value": 4.98,
+        "unit": "m³/h",
+        "basis": "ρ = 1252 kg/m³"
+      },
+      {
+        "equip": "CR-202",
+        "param": "Volume utile",
+        "value": 7.46,
+        "unit": "m³",
+        "basis": "τ = 1.5 h"
+      },
+      {
+        "equip": "CR-202",
+        "param": "Diamètre",
+        "value": 1.85,
+        "unit": "m",
+        "basis": "H/D = 1.5"
+      },
+      {
+        "equip": "CR-202",
+        "param": "Hauteur liquide",
+        "value": 2.78,
+        "unit": "m",
+        "basis": "cylindre vertical"
+      },
+      {
+        "equip": "CR-202",
+        "param": "Puissance d'agitation",
+        "value": 2.24,
+        "unit": "kW",
+        "basis": "0.3 kW/m³"
+      },
+      {
+        "equip": "CR-203",
+        "param": "Débit volumique bouillie",
+        "value": 4.94,
+        "unit": "m³/h",
+        "basis": "ρ = 1261 kg/m³"
+      },
+      {
+        "equip": "CR-203",
+        "param": "Volume utile",
+        "value": 7.41,
+        "unit": "m³",
+        "basis": "τ = 1.5 h"
+      },
+      {
+        "equip": "CR-203",
+        "param": "Diamètre",
+        "value": 1.85,
+        "unit": "m",
+        "basis": "H/D = 1.5"
+      },
+      {
+        "equip": "CR-203",
+        "param": "Hauteur liquide",
+        "value": 2.77,
+        "unit": "m",
+        "basis": "cylindre vertical"
+      },
+      {
+        "equip": "CR-203",
+        "param": "Puissance d'agitation",
+        "value": 2.22,
+        "unit": "kW",
+        "basis": "0.3 kW/m³"
+      },
+      {
+        "equip": "CR-203",
+        "param": "Charge de refroidissement",
+        "value": 141.17,
+        "unit": "kW",
+        "basis": "sensible 50→25 °C + chaleur de cristallisation"
+      },
+      {
+        "equip": "CR-203",
+        "param": "DTLM",
+        "value": 5.8,
+        "unit": "°C",
+        "basis": "eau 15→22 °C"
+      },
+      {
+        "equip": "CR-203",
+        "param": "Surface de refroidissement",
+        "value": 48.6,
+        "unit": "m²",
+        "basis": "U = 500 W/m²K"
+      },
+      {
+        "equip": "CR-203",
+        "param": "Débit eau de refroidissement",
+        "value": 17.35,
+        "unit": "t/h",
+        "basis": "ΔT eau imposé"
+      },
+      {
+        "equip": "HX-101",
+        "param": "Charge thermique",
+        "value": 298.67,
+        "unit": "kW",
+        "basis": "S2 → S3"
+      },
+      {
+        "equip": "HX-101",
+        "param": "T condensation V4",
+        "value": 55.4,
+        "unit": "°C",
+        "basis": "Tsat(16.0 kPa)"
+      },
+      {
+        "equip": "HX-101",
+        "param": "DTLM",
+        "value": 17.1,
+        "unit": "°C",
+        "basis": "condensation isotherme côté calandre"
+      },
+      {
+        "equip": "HX-101",
+        "param": "Surface d'échange",
+        "value": 14.6,
+        "unit": "m²",
+        "basis": "U = 1200 W/m²K"
+      },
+      {
+        "equip": "C-101",
+        "param": "Charge de condensation",
+        "value": 1399.88,
+        "unit": "kW",
+        "basis": "V3 condensée"
+      },
+      {
+        "equip": "C-101",
+        "param": "T condensation V3",
+        "value": 52.9,
+        "unit": "°C",
+        "basis": "Tsat(14.2 kPa)"
+      },
+      {
+        "equip": "C-101",
+        "param": "DTLM",
+        "value": 26.5,
+        "unit": "°C",
+        "basis": "eau 20→32 °C"
+      },
+      {
+        "equip": "C-101",
+        "param": "Surface d'échange",
+        "value": 21.2,
+        "unit": "m²",
+        "basis": "U = 2500 W/m²K"
+      },
+      {
+        "equip": "C-101",
+        "param": "Débit eau de refroidissement",
+        "value": 100.37,
+        "unit": "t/h",
+        "basis": "bilan enthalpique"
+      },
+      {
+        "equip": "P-100",
+        "param": "Débit volumique",
+        "value": 8.57,
+        "unit": "m³/h",
+        "basis": "Pompe d'alimentation S1"
+      },
+      {
+        "equip": "P-100",
+        "param": "Hauteur manométrique",
+        "value": 8.6,
+        "unit": "m",
+        "basis": "ΔP = 98.7 kPa"
+      },
+      {
+        "equip": "P-100",
+        "param": "Puissance arbre",
+        "value": 0.313,
+        "unit": "kW",
+        "basis": "P hyd = 0.23 kW ; η = 75 %"
+      },
+      {
+        "equip": "P-101",
+        "param": "Débit volumique",
+        "value": 10.75,
+        "unit": "m³/h",
+        "basis": "Transfert EV-103 → EV-102"
+      },
+      {
+        "equip": "P-101",
+        "param": "Hauteur manométrique",
+        "value": 6.6,
+        "unit": "m",
+        "basis": "ΔP = 78.6 kPa"
+      },
+      {
+        "equip": "P-101",
+        "param": "Puissance arbre",
+        "value": 0.313,
+        "unit": "kW",
+        "basis": "P hyd = 0.23 kW ; η = 75 %"
+      },
+      {
+        "equip": "P-102",
+        "param": "Débit volumique",
+        "value": 8.64,
+        "unit": "m³/h",
+        "basis": "Transfert EV-102 → EV-101"
+      },
+      {
+        "equip": "P-102",
+        "param": "Hauteur manométrique",
+        "value": 7.7,
+        "unit": "m",
+        "basis": "ΔP = 92.7 kPa"
+      },
+      {
+        "equip": "P-102",
+        "param": "Puissance arbre",
+        "value": 0.297,
+        "unit": "kW",
+        "basis": "P hyd = 0.22 kW ; η = 75 %"
+      },
+      {
+        "equip": "P-103",
+        "param": "Débit volumique",
+        "value": 5.93,
+        "unit": "m³/h",
+        "basis": "Boues NaCl → S-101"
+      },
+      {
+        "equip": "P-103",
+        "param": "Hauteur manométrique",
+        "value": 7.3,
+        "unit": "m",
+        "basis": "ΔP = 94.5 kPa"
+      },
+      {
+        "equip": "P-103",
+        "param": "Puissance arbre",
+        "value": 0.207,
+        "unit": "kW",
+        "basis": "P hyd = 0.16 kW ; η = 75 %"
+      },
+      {
+        "equip": "P-201",
+        "param": "Débit volumique",
+        "value": 4.75,
+        "unit": "m³/h",
+        "basis": "Transfert CR-202 → CR-203"
+      },
+      {
+        "equip": "P-201",
+        "param": "Hauteur manométrique",
+        "value": 11.8,
+        "unit": "m",
+        "basis": "ΔP = 143.0 kPa"
+      },
+      {
+        "equip": "P-201",
+        "param": "Puissance arbre",
+        "value": 0.251,
+        "unit": "kW",
+        "basis": "P hyd = 0.19 kW ; η = 75 %"
+      },
+      {
+        "equip": "P-202",
+        "param": "Débit volumique",
+        "value": 4.94,
+        "unit": "m³/h",
+        "basis": "Boues KCl → S-201"
+      },
+      {
+        "equip": "P-202",
+        "param": "Hauteur manométrique",
+        "value": 8.0,
+        "unit": "m",
+        "basis": "ΔP = 98.7 kPa"
+      },
+      {
+        "equip": "P-202",
+        "param": "Puissance arbre",
+        "value": 0.181,
+        "unit": "kW",
+        "basis": "P hyd = 0.14 kW ; η = 75 %"
+      },
+      {
+        "equip": "P-203",
+        "param": "Débit volumique",
+        "value": 4.18,
+        "unit": "m³/h",
+        "basis": "Recyclage S16 → MIX-101"
+      },
+      {
+        "equip": "P-203",
+        "param": "Hauteur manométrique",
+        "value": 8.1,
+        "unit": "m",
+        "basis": "ΔP = 98.7 kPa"
+      },
+      {
+        "equip": "P-203",
+        "param": "Puissance arbre",
+        "value": 0.153,
+        "unit": "kW",
+        "basis": "P hyd = 0.11 kW ; η = 75 %"
+      },
+      {
+        "equip": "D-201",
+        "param": "Eau évaporée",
+        "value": 19.09,
+        "unit": "kg/h",
+        "basis": "S13 → S19"
+      },
+      {
+        "equip": "D-201",
+        "param": "Charge thermique",
+        "value": 20.19,
+        "unit": "kW",
+        "basis": "évaporation + chauffe solide"
+      },
+      {
+        "equip": "D-201",
+        "param": "Débit d'air chaud",
+        "value": 1107.0,
+        "unit": "kg/h",
+        "basis": "air 150→85 °C"
+      },
+      {
+        "equip": "D-201",
+        "param": "Volume du tambour",
+        "value": 1.41,
+        "unit": "m³",
+        "basis": "τ = 20.0 min, remplissage 12.0 %"
+      },
+      {
+        "equip": "D-201",
+        "param": "Diamètre × longueur",
+        "value": 0.71,
+        "unit": "m",
+        "basis": "L = 3.55 m (L/D = 5.0)"
+      }
+    ],
+    "summary": [
+      {
+        "tag": "EV-101",
+        "type": "Évaporateur",
+        "main": "A = 47.5 m²",
+        "detail": "D = 0.79 m · H = 2.38 m · ΔT = 20.3 °C",
+        "warn": false
+      },
+      {
+        "tag": "EV-102",
+        "type": "Évaporateur",
+        "main": "A = 120.4 m²",
+        "detail": "D = 0.88 m · H = 2.64 m · ΔT = 8.3 °C",
+        "warn": false
+      },
+      {
+        "tag": "EV-103",
+        "type": "Évaporateur",
+        "main": "A = 93.1 m²",
+        "detail": "D = 1.01 m · H = 3.02 m · ΔT = 11.2 °C",
+        "warn": false
+      },
+      {
+        "tag": "CR-201",
+        "type": "Cristalliseur",
+        "main": "V = 7.6 m³",
+        "detail": "D = 1.86 m · H = 2.79 m · agit. 2.3 kW",
+        "warn": false
+      },
+      {
+        "tag": "CR-202",
+        "type": "Cristalliseur",
+        "main": "V = 7.5 m³",
+        "detail": "D = 1.85 m · H = 2.78 m · agit. 2.2 kW",
+        "warn": false
+      },
+      {
+        "tag": "CR-203",
+        "type": "Cristalliseur",
+        "main": "V = 7.4 m³",
+        "detail": "D = 1.85 m · H = 2.77 m · agit. 2.2 kW · A refroid. = 49 m²",
+        "warn": false
+      },
+      {
+        "tag": "HX-101",
+        "type": "Échangeur",
+        "main": "A = 14.6 m²",
+        "detail": "Q = 299 kW · DTLM = 17.1 °C",
+        "warn": false
+      },
+      {
+        "tag": "C-101",
+        "type": "Condenseur",
+        "main": "A = 21.2 m²",
+        "detail": "Q = 1400 kW · eau 100.4 t/h",
+        "warn": false
+      },
+      {
+        "tag": "P-100",
+        "type": "Pompe",
+        "main": "8.6 m³/h · H = 8.6 m",
+        "detail": "0.31 kW arbre",
+        "warn": false
+      },
+      {
+        "tag": "P-101",
+        "type": "Pompe",
+        "main": "10.7 m³/h · H = 6.6 m",
+        "detail": "0.31 kW arbre",
+        "warn": false
+      },
+      {
+        "tag": "P-102",
+        "type": "Pompe",
+        "main": "8.6 m³/h · H = 7.7 m",
+        "detail": "0.30 kW arbre",
+        "warn": false
+      },
+      {
+        "tag": "P-103",
+        "type": "Pompe",
+        "main": "5.9 m³/h · H = 7.3 m",
+        "detail": "0.21 kW arbre",
+        "warn": false
+      },
+      {
+        "tag": "P-201",
+        "type": "Pompe",
+        "main": "4.7 m³/h · H = 11.8 m",
+        "detail": "0.25 kW arbre",
+        "warn": false
+      },
+      {
+        "tag": "P-202",
+        "type": "Pompe",
+        "main": "4.9 m³/h · H = 8.0 m",
+        "detail": "0.18 kW arbre",
+        "warn": false
+      },
+      {
+        "tag": "P-203",
+        "type": "Pompe",
+        "main": "4.2 m³/h · H = 8.1 m",
+        "detail": "0.15 kW arbre",
+        "warn": false
+      },
+      {
+        "tag": "D-201",
+        "type": "Sécheur rotatif",
+        "main": "Ø 0.71 m × 3.55 m",
+        "detail": "20.2 kW · air 1107 kg/h",
+        "warn": false
+      }
+    ],
+    "lines": [
+      {
+        "tag": "S1",
+        "phase": "Liquide",
+        "flow_kgh": 10000.0,
+        "rho": 1167.54,
+        "qv_m3h": 8.57,
+        "velocity": 1.5,
+        "d_mm": 44.9
+      },
+      {
+        "tag": "S2",
+        "phase": "Liquide",
+        "flow_kgh": 15177.8,
+        "rho": 1184.23,
+        "qv_m3h": 12.82,
+        "velocity": 1.5,
+        "d_mm": 55.0
+      },
+      {
+        "tag": "S3",
+        "phase": "Liquide",
+        "flow_kgh": 15177.8,
+        "rho": 1178.59,
+        "qv_m3h": 12.88,
+        "velocity": 1.5,
+        "d_mm": 55.1
+      },
+      {
+        "tag": "S4",
+        "phase": "Liquide",
+        "flow_kgh": 13056.4,
+        "rho": 1203.66,
+        "qv_m3h": 10.85,
+        "velocity": 1.5,
+        "d_mm": 50.6
+      },
+      {
+        "tag": "S5",
+        "phase": "Bouillie (L+S)",
+        "flow_kgh": 10632.9,
+        "rho": 1242.56,
+        "qv_m3h": 8.56,
+        "velocity": 1.5,
+        "d_mm": 44.9
+      },
+      {
+        "tag": "S6",
+        "phase": "Bouillie (L+S)",
+        "flow_kgh": 7822.5,
+        "rho": 1336.98,
+        "qv_m3h": 5.85,
+        "velocity": 1.5,
+        "d_mm": 37.1
+      },
+      {
+        "tag": "S8",
+        "phase": "Liquide",
+        "flow_kgh": 6124.2,
+        "rho": 1224.42,
+        "qv_m3h": 5.0,
+        "velocity": 1.5,
+        "d_mm": 34.3
+      },
+      {
+        "tag": "S10",
+        "phase": "Bouillie (L+S)",
+        "flow_kgh": 6245.9,
+        "rho": 1237.32,
+        "qv_m3h": 5.05,
+        "velocity": 1.5,
+        "d_mm": 34.5
+      },
+      {
+        "tag": "S11",
+        "phase": "Bouillie (L+S)",
+        "flow_kgh": 6230.2,
+        "rho": 1252.18,
+        "qv_m3h": 4.98,
+        "velocity": 1.5,
+        "d_mm": 34.3
+      },
+      {
+        "tag": "S12",
+        "phase": "Bouillie (L+S)",
+        "flow_kgh": 6230.2,
+        "rho": 1260.63,
+        "qv_m3h": 4.94,
+        "velocity": 1.5,
+        "d_mm": 34.1
+      },
+      {
+        "tag": "S14",
+        "phase": "Liquide",
+        "flow_kgh": 5673.1,
+        "rho": 1216.46,
+        "qv_m3h": 4.66,
+        "velocity": 1.5,
+        "d_mm": 33.2
+      },
+      {
+        "tag": "S15",
+        "phase": "Liquide",
+        "flow_kgh": 495.3,
+        "rho": 1216.46,
+        "qv_m3h": 0.41,
+        "velocity": 1.5,
+        "d_mm": 9.8
+      },
+      {
+        "tag": "S16",
+        "phase": "Liquide",
+        "flow_kgh": 5177.8,
+        "rho": 1216.46,
+        "qv_m3h": 4.26,
+        "velocity": 1.5,
+        "d_mm": 31.7
+      },
+      {
+        "tag": "S20",
+        "phase": "Vapeur",
+        "flow_kgh": 3135.6,
+        "rho": 1.101,
+        "qv_m3h": 2846.94,
+        "velocity": 25.0,
+        "d_mm": 200.7
+      },
+      {
+        "tag": "V1",
+        "phase": "Vapeur",
+        "flow_kgh": 2810.4,
+        "rho": 0.38,
+        "qv_m3h": 7389.88,
+        "velocity": 25.0,
+        "d_mm": 323.3
+      },
+      {
+        "tag": "V2",
+        "phase": "Vapeur",
+        "flow_kgh": 2423.5,
+        "rho": 0.201,
+        "qv_m3h": 12039.15,
+        "velocity": 25.0,
+        "d_mm": 412.7
+      },
+      {
+        "tag": "V3",
+        "phase": "Vapeur",
+        "flow_kgh": 2121.4,
+        "rho": 0.092,
+        "qv_m3h": 22958.87,
+        "velocity": 25.0,
+        "d_mm": 569.9
+      },
+      {
+        "tag": "V4",
+        "phase": "Vapeur",
+        "flow_kgh": 464.9,
+        "rho": 0.105,
+        "qv_m3h": 4406.92,
+        "velocity": 25.0,
+        "d_mm": 249.7
+      }
+    ]
+  },
+  "stage_breakdown": {
+    "evaporation": [
+      {
+        "stage": "EV-103 (3e effet)",
+        "temp_c": 60.0,
+        "pressure_kpa": 14.2,
+        "vapor_kgh": 2121.4,
+        "nacl_ppt_kgh": 0.0
+      },
+      {
+        "stage": "EV-102 (2e effet)",
+        "temp_c": 80.0,
+        "pressure_kpa": 32.8,
+        "vapor_kgh": 2423.5,
+        "nacl_ppt_kgh": 787.4
+      },
+      {
+        "stage": "EV-101 (1er effet)",
+        "temp_c": 100.0,
+        "pressure_kpa": 65.5,
+        "vapor_kgh": 2810.4,
+        "nacl_ppt_kgh": 910.8
+      }
+    ],
+    "crystallization": [
+      {
+        "stage": "CR-201 (Étage 1)",
+        "temp_c": 75.0,
+        "pressure_kpa": 25.3,
+        "kcl_ppt_kgh": 106.1,
+        "si_sylvite": 0.0
+      },
+      {
+        "stage": "CR-202 (Étage 2)",
+        "temp_c": 50.0,
+        "pressure_kpa": 8.3,
+        "kcl_ppt_kgh": 239.4,
+        "si_sylvite": -0.0
+      },
+      {
+        "stage": "CR-203 (Étage 3)",
+        "temp_c": 25.0,
+        "pressure_kpa": 101.325,
+        "kcl_ppt_kgh": 211.7,
+        "si_sylvite": 0.0
+      }
+    ],
+    "energy_kw": [
+      {
+        "unit": "Chaudière S20 -> EV-101",
+        "kw": 1930.0
+      },
+      {
+        "unit": "Préchauffeur HX-101 (récup.)",
+        "kw": 298.7
+      },
+      {
+        "unit": "Condenseur C-101",
+        "kw": 1399.9
+      },
+      {
+        "unit": "Refroid. CR-203",
+        "kw": 141.2
+      },
+      {
+        "unit": "Sécheur D-201",
+        "kw": 20.2
+      },
+      {
+        "unit": "Pompes + vide",
+        "kw": 27.4
+      }
+    ]
+  },
+  "streams": {
+    "S1": {
+      "tag": "S1",
+      "name": "Saumure multisaline fraîche",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 10000.0,
+      "temp_c": 25.0,
+      "pressure_kpa": 101.3,
+      "pressure_bar": 1.013,
+      "water_kgh": 7600.0,
+      "nacl_liq_kgh": 1750.0,
+      "kcl_liq_kgh": 600.0,
+      "mgcl2_liq_kgh": 50.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.76,
+      "w_nacl": 0.175,
+      "w_kcl": 0.06,
+      "w_mgcl2": 0.005,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.005,
+      "density_kg_m3": 1167.54,
+      "cp_kj_kg_k": 3.3087,
+      "viscosity_mpa_s": 1.342,
+      "enthalpy_kj_kg": -10.8,
+      "duty_kw": 0.0
+    },
+    "S2": {
+      "tag": "S2",
+      "name": "Mélange alimentation + recyclage",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 15177.77,
+      "temp_c": 25.0,
+      "pressure_kpa": 200.0,
+      "pressure_bar": 2.0,
+      "water_kgh": 11266.58,
+      "nacl_liq_kgh": 2290.7,
+      "kcl_liq_kgh": 1047.76,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.7423,
+      "w_nacl": 0.1509,
+      "w_kcl": 0.069,
+      "w_mgcl2": 0.0377,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0377,
+      "density_kg_m3": 1184.23,
+      "cp_kj_kg_k": 3.2157,
+      "viscosity_mpa_s": 1.512,
+      "enthalpy_kj_kg": -11.6,
+      "duty_kw": 0.0
+    },
+    "S3": {
+      "tag": "S3",
+      "name": "Saumure préchauffée (sortie HX-101)",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 15177.77,
+      "temp_c": 47.0,
+      "pressure_kpa": 190.0,
+      "pressure_bar": 1.9,
+      "water_kgh": 11266.58,
+      "nacl_liq_kgh": 2290.7,
+      "kcl_liq_kgh": 1047.76,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.7423,
+      "w_nacl": 0.1509,
+      "w_kcl": 0.069,
+      "w_mgcl2": 0.0377,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0377,
+      "density_kg_m3": 1178.59,
+      "cp_kj_kg_k": 3.2245,
+      "viscosity_mpa_s": 0.953,
+      "enthalpy_kj_kg": 59.34,
+      "duty_kw": 0.0
+    },
+    "S4": {
+      "tag": "S4",
+      "name": "Saumure concentrée sortie EV-103",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 13056.37,
+      "temp_c": 60.0,
+      "pressure_kpa": 14.2,
+      "pressure_bar": 0.142,
+      "water_kgh": 9145.17,
+      "nacl_liq_kgh": 2290.7,
+      "kcl_liq_kgh": 1047.76,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.7004,
+      "w_nacl": 0.1754,
+      "w_kcl": 0.0802,
+      "w_mgcl2": 0.0439,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0439,
+      "density_kg_m3": 1203.66,
+      "cp_kj_kg_k": 3.0724,
+      "viscosity_mpa_s": 0.79,
+      "enthalpy_kj_kg": 94.05,
+      "duty_kw": 0.0
+    },
+    "S5": {
+      "tag": "S5",
+      "name": "Bouillie sortie EV-102",
+      "stream_type": "Material",
+      "phase": "Bouillie (L+S)",
+      "mass_flow_kgh": 10632.89,
+      "temp_c": 80.0,
+      "pressure_kpa": 32.8,
+      "pressure_bar": 0.328,
+      "water_kgh": 6721.69,
+      "nacl_liq_kgh": 1503.27,
+      "kcl_liq_kgh": 1047.76,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 787.43,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.6322,
+      "w_nacl": 0.2154,
+      "w_kcl": 0.0985,
+      "w_mgcl2": 0.0539,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0582,
+      "density_kg_m3": 1242.56,
+      "cp_kj_kg_k": 2.9978,
+      "viscosity_mpa_s": 0.545,
+      "enthalpy_kj_kg": 150.6,
+      "duty_kw": 0.0
+    },
+    "S6": {
+      "tag": "S6",
+      "name": "Bouillie NaCl sortie EV-101",
+      "stream_type": "Material",
+      "phase": "Bouillie (L+S)",
+      "mass_flow_kgh": 7822.52,
+      "temp_c": 100.0,
+      "pressure_kpa": 65.5,
+      "pressure_bar": 0.655,
+      "water_kgh": 3911.32,
+      "nacl_liq_kgh": 592.43,
+      "kcl_liq_kgh": 1047.76,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 1698.27,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.5,
+      "w_nacl": 0.2928,
+      "w_kcl": 0.1339,
+      "w_mgcl2": 0.0732,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0935,
+      "density_kg_m3": 1336.98,
+      "cp_kj_kg_k": 2.8006,
+      "viscosity_mpa_s": 0.405,
+      "enthalpy_kj_kg": 193.78,
+      "duty_kw": 0.0
+    },
+    "S7": {
+      "tag": "S7",
+      "name": "NaCl solide humide (produit halite)",
+      "stream_type": "Solid",
+      "phase": "Solide",
+      "mass_flow_kgh": 1766.2,
+      "temp_c": 100.0,
+      "pressure_kpa": 101.33,
+      "pressure_bar": 1.0132,
+      "water_kgh": 67.93,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 1698.27,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.0385,
+      "w_nacl": 0.9615,
+      "w_kcl": 0.0,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 2050.0,
+      "cp_kj_kg_k": 0.72,
+      "viscosity_mpa_s": 0.0,
+      "enthalpy_kj_kg": 54.0,
+      "duty_kw": 0.0
+    },
+    "S8": {
+      "tag": "S8",
+      "name": "Liqueur chaude riche en KCl",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 6124.25,
+      "temp_c": 100.0,
+      "pressure_kpa": 101.33,
+      "pressure_bar": 1.0132,
+      "water_kgh": 3911.32,
+      "nacl_liq_kgh": 592.43,
+      "kcl_liq_kgh": 1047.76,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.6387,
+      "w_nacl": 0.0967,
+      "w_kcl": 0.1711,
+      "w_mgcl2": 0.0935,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0935,
+      "density_kg_m3": 1224.42,
+      "cp_kj_kg_k": 2.8006,
+      "viscosity_mpa_s": 0.405,
+      "enthalpy_kj_kg": 193.78,
+      "duty_kw": 0.0
+    },
+    "S9": {
+      "tag": "S9",
+      "name": "Eau d'appoint CR-201",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 106.0,
+      "temp_c": 25.0,
+      "pressure_kpa": 101.33,
+      "pressure_bar": 1.0132,
+      "water_kgh": 106.0,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 1.0,
+      "w_nacl": 0.0,
+      "w_kcl": 0.0,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 998.24,
+      "cp_kj_kg_k": 4.184,
+      "viscosity_mpa_s": 0.89,
+      "enthalpy_kj_kg": 0.0,
+      "duty_kw": 0.0
+    },
+    "S10": {
+      "tag": "S10",
+      "name": "Bouillie KCl sortie CR-201",
+      "stream_type": "Material",
+      "phase": "Bouillie (L+S)",
+      "mass_flow_kgh": 6245.92,
+      "temp_c": 75.0,
+      "pressure_kpa": 25.3,
+      "pressure_bar": 0.253,
+      "water_kgh": 4033.0,
+      "nacl_liq_kgh": 592.43,
+      "kcl_liq_kgh": 941.69,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 106.06,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.6457,
+      "w_nacl": 0.0949,
+      "w_kcl": 0.1678,
+      "w_mgcl2": 0.0917,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0933,
+      "density_kg_m3": 1237.32,
+      "cp_kj_kg_k": 2.8607,
+      "viscosity_mpa_s": 0.672,
+      "enthalpy_kj_kg": 127.59,
+      "duty_kw": 0.0
+    },
+    "S11": {
+      "tag": "S11",
+      "name": "Bouillie KCl sortie CR-202",
+      "stream_type": "Material",
+      "phase": "Bouillie (L+S)",
+      "mass_flow_kgh": 6230.25,
+      "temp_c": 50.0,
+      "pressure_kpa": 8.3,
+      "pressure_bar": 0.083,
+      "water_kgh": 4017.32,
+      "nacl_liq_kgh": 592.43,
+      "kcl_liq_kgh": 702.3,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 345.46,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.6448,
+      "w_nacl": 0.0951,
+      "w_kcl": 0.1682,
+      "w_mgcl2": 0.0919,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0973,
+      "density_kg_m3": 1252.18,
+      "cp_kj_kg_k": 2.949,
+      "viscosity_mpa_s": 1.132,
+      "enthalpy_kj_kg": 59.45,
+      "duty_kw": 0.0
+    },
+    "S12": {
+      "tag": "S12",
+      "name": "Bouillie KCl sortie CR-203",
+      "stream_type": "Material",
+      "phase": "Bouillie (L+S)",
+      "mass_flow_kgh": 6230.25,
+      "temp_c": 25.0,
+      "pressure_kpa": 200.0,
+      "pressure_bar": 2.0,
+      "water_kgh": 4017.32,
+      "nacl_liq_kgh": 592.43,
+      "kcl_liq_kgh": 490.59,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 557.17,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.6448,
+      "w_nacl": 0.0951,
+      "w_kcl": 0.1682,
+      "w_mgcl2": 0.0919,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.101,
+      "density_kg_m3": 1260.63,
+      "cp_kj_kg_k": 3.0362,
+      "viscosity_mpa_s": 1.905,
+      "enthalpy_kj_kg": -13.13,
+      "duty_kw": 0.0
+    },
+    "S13": {
+      "tag": "S13",
+      "name": "Gâteau KCl humide vers D-201",
+      "stream_type": "Solid",
+      "phase": "Solide",
+      "mass_flow_kgh": 577.37,
+      "temp_c": 25.0,
+      "pressure_kpa": 101.33,
+      "pressure_bar": 1.0132,
+      "water_kgh": 20.21,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 557.17,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.035,
+      "w_nacl": 0.0,
+      "w_kcl": 0.965,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 2050.0,
+      "cp_kj_kg_k": 0.72,
+      "viscosity_mpa_s": 0.0,
+      "enthalpy_kj_kg": 0.0,
+      "duty_kw": 0.0
+    },
+    "S14": {
+      "tag": "S14",
+      "name": "Eau-mère (liquide seul)",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 5673.08,
+      "temp_c": 25.0,
+      "pressure_kpa": 101.33,
+      "pressure_bar": 1.0132,
+      "water_kgh": 4017.32,
+      "nacl_liq_kgh": 592.43,
+      "kcl_liq_kgh": 490.59,
+      "mgcl2_liq_kgh": 572.74,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.7081,
+      "w_nacl": 0.1044,
+      "w_kcl": 0.0865,
+      "w_mgcl2": 0.101,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.101,
+      "density_kg_m3": 1216.46,
+      "cp_kj_kg_k": 3.0362,
+      "viscosity_mpa_s": 1.905,
+      "enthalpy_kj_kg": -13.13,
+      "duty_kw": 0.0
+    },
+    "S15": {
+      "tag": "S15",
+      "name": "Purge MgCl2 (sortie SPL-101)",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 495.26,
+      "temp_c": 25.0,
+      "pressure_kpa": 101.33,
+      "pressure_bar": 1.0132,
+      "water_kgh": 350.71,
+      "nacl_liq_kgh": 51.72,
+      "kcl_liq_kgh": 42.83,
+      "mgcl2_liq_kgh": 50.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.7081,
+      "w_nacl": 0.1044,
+      "w_kcl": 0.0865,
+      "w_mgcl2": 0.101,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.101,
+      "density_kg_m3": 1216.46,
+      "cp_kj_kg_k": 3.0362,
+      "viscosity_mpa_s": 1.905,
+      "enthalpy_kj_kg": -13.13,
+      "duty_kw": 0.0
+    },
+    "S16": {
+      "tag": "S16",
+      "name": "Recyclage eau-mère vers MIX-101",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 5177.77,
+      "temp_c": 25.0,
+      "pressure_kpa": 200.0,
+      "pressure_bar": 2.0,
+      "water_kgh": 3666.58,
+      "nacl_liq_kgh": 540.7,
+      "kcl_liq_kgh": 447.76,
+      "mgcl2_liq_kgh": 522.74,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.7081,
+      "w_nacl": 0.1044,
+      "w_kcl": 0.0865,
+      "w_mgcl2": 0.101,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.101,
+      "density_kg_m3": 1216.46,
+      "cp_kj_kg_k": 3.0362,
+      "viscosity_mpa_s": 1.905,
+      "enthalpy_kj_kg": -13.13,
+      "duty_kw": 0.0
+    },
+    "S17": {
+      "tag": "S17",
+      "name": "Eau de lavage S-101",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 67.93,
+      "temp_c": 25.0,
+      "pressure_kpa": 101.33,
+      "pressure_bar": 1.0132,
+      "water_kgh": 67.93,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 1.0,
+      "w_nacl": 0.0,
+      "w_kcl": 0.0,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 998.24,
+      "cp_kj_kg_k": 4.184,
+      "viscosity_mpa_s": 0.89,
+      "enthalpy_kj_kg": 0.0,
+      "duty_kw": 0.0
+    },
+    "S18": {
+      "tag": "S18",
+      "name": "Eau de lavage S-201",
+      "stream_type": "Material",
+      "phase": "Liquide",
+      "mass_flow_kgh": 20.21,
+      "temp_c": 25.0,
+      "pressure_kpa": 101.33,
+      "pressure_bar": 1.0132,
+      "water_kgh": 20.21,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 1.0,
+      "w_nacl": 0.0,
+      "w_kcl": 0.0,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 998.24,
+      "cp_kj_kg_k": 4.184,
+      "viscosity_mpa_s": 0.89,
+      "enthalpy_kj_kg": 0.0,
+      "duty_kw": 0.0
+    },
+    "S19": {
+      "tag": "S19",
+      "name": "KCl produit sec (Sylvite finale)",
+      "stream_type": "Solid",
+      "phase": "Solide",
+      "mass_flow_kgh": 558.28,
+      "temp_c": 95.0,
+      "pressure_kpa": 101.33,
+      "pressure_bar": 1.0132,
+      "water_kgh": 1.12,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 557.17,
+      "vapor_kgh": 0.0,
+      "air_kgh": 0.0,
+      "w_h2o": 0.002,
+      "w_nacl": 0.0,
+      "w_kcl": 0.998,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 2050.0,
+      "cp_kj_kg_k": 0.72,
+      "viscosity_mpa_s": 0.0,
+      "enthalpy_kj_kg": 50.4,
+      "duty_kw": 0.0
+    },
+    "S20": {
+      "tag": "S20",
+      "name": "Vapeur de chaudière (sat. 2.0 bar)",
+      "stream_type": "Vapor",
+      "phase": "Vapeur",
+      "mass_flow_kgh": 3135.62,
+      "temp_c": 120.33,
+      "pressure_kpa": 200.0,
+      "pressure_bar": 2.0,
+      "water_kgh": 0.0,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 3135.62,
+      "air_kgh": 0.0,
+      "w_h2o": 1.0,
+      "w_nacl": 0.0,
+      "w_kcl": 0.0,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 1.1014,
+      "cp_kj_kg_k": 2.02,
+      "viscosity_mpa_s": 0.012,
+      "enthalpy_kj_kg": 2727.21,
+      "duty_kw": 1930.0
+    },
+    "V1": {
+      "tag": "V1",
+      "name": "Vapeur d'EV-101 vers EV-102",
+      "stream_type": "Vapor",
+      "phase": "Vapeur",
+      "mass_flow_kgh": 2810.37,
+      "temp_c": 100.0,
+      "pressure_kpa": 65.5,
+      "pressure_bar": 0.655,
+      "water_kgh": 0.0,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 2810.37,
+      "air_kgh": 0.0,
+      "w_h2o": 1.0,
+      "w_nacl": 0.0,
+      "w_kcl": 0.0,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 0.3803,
+      "cp_kj_kg_k": 2.02,
+      "viscosity_mpa_s": 0.012,
+      "enthalpy_kj_kg": 2689.0,
+      "duty_kw": 0.0
+    },
+    "V2": {
+      "tag": "V2",
+      "name": "Vapeur d'EV-102 vers EV-103",
+      "stream_type": "Vapor",
+      "phase": "Vapeur",
+      "mass_flow_kgh": 2423.48,
+      "temp_c": 80.0,
+      "pressure_kpa": 32.8,
+      "pressure_bar": 0.328,
+      "water_kgh": 0.0,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 2423.48,
+      "air_kgh": 0.0,
+      "w_h2o": 1.0,
+      "w_nacl": 0.0,
+      "w_kcl": 0.0,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 0.2013,
+      "cp_kj_kg_k": 2.02,
+      "viscosity_mpa_s": 0.012,
+      "enthalpy_kj_kg": 2651.4,
+      "duty_kw": 0.0
+    },
+    "V3": {
+      "tag": "V3",
+      "name": "Vapeur d'EV-103 vers Condenseur C-101",
+      "stream_type": "Vapor",
+      "phase": "Vapeur",
+      "mass_flow_kgh": 2121.4,
+      "temp_c": 60.0,
+      "pressure_kpa": 14.2,
+      "pressure_bar": 0.142,
+      "water_kgh": 0.0,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 2121.4,
+      "air_kgh": 0.0,
+      "w_h2o": 1.0,
+      "w_nacl": 0.0,
+      "w_kcl": 0.0,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 0.0924,
+      "cp_kj_kg_k": 2.02,
+      "viscosity_mpa_s": 0.012,
+      "enthalpy_kj_kg": 2613.8,
+      "duty_kw": 0.0
+    },
+    "V4": {
+      "tag": "V4",
+      "name": "Vapeurs flashées CR-201 + CR-202 → HX-101",
+      "stream_type": "Vapor",
+      "phase": "Vapeur",
+      "mass_flow_kgh": 464.93,
+      "temp_c": 55.39,
+      "pressure_kpa": 16.0,
+      "pressure_bar": 0.16,
+      "water_kgh": 0.0,
+      "nacl_liq_kgh": 0.0,
+      "kcl_liq_kgh": 0.0,
+      "mgcl2_liq_kgh": 0.0,
+      "nacl_sol_kgh": 0.0,
+      "kcl_sol_kgh": 0.0,
+      "vapor_kgh": 464.93,
+      "air_kgh": 0.0,
+      "w_h2o": 1.0,
+      "w_nacl": 0.0,
+      "w_kcl": 0.0,
+      "w_mgcl2": 0.0,
+      "w_air": 0.0,
+      "wl_mgcl2": 0.0,
+      "density_kg_m3": 0.1055,
+      "cp_kj_kg_k": 2.02,
+      "viscosity_mpa_s": 0.012,
+      "enthalpy_kj_kg": 2605.14,
+      "duty_kw": 298.67
+    }
+  },
+  "unit_ops": {
+    "P-100": {
+      "tag": "P-100",
+      "type": "Centrifugal Pump",
+      "name": "Pompe d'alimentation",
+      "p_out_bar": 2.0,
+      "eta_pct": 75.0,
+      "duty_kw": 0.313,
+      "flow_kgh": 10000.0,
+      "dp_kpa": 98.7
+    },
+    "MIX-101": {
+      "tag": "MIX-101",
+      "type": "Stream Mixer",
+      "name": "Mélangeur S1 + S16",
+      "t_out_c": 25.0,
+      "flow_out_kgh": 15177.8
+    },
+    "HX-101": {
+      "tag": "HX-101",
+      "type": "Heat Exchanger",
+      "name": "Préchauffeur saumure (chauffé par V4)",
+      "t_in_c": 25.0,
+      "t_out_c": 47.0,
+      "duty_kw": 298.67,
+      "v4_available_kw": 306.04
+    },
+    "V-101": {
+      "tag": "V-101",
+      "type": "Adiabatic Valve",
+      "name": "Vanne détente EV-103",
+      "p_out_kpa": 14.2
+    },
+    "EV-103": {
+      "tag": "EV-103",
+      "type": "Evaporator",
+      "name": "Évaporateur 3e effet",
+      "temp_c": 60.0,
+      "pressure_kpa": 14.2,
+      "evap_kgh": 2121.4,
+      "nacl_ppt_kgh": 0.0,
+      "bpe_c": 9.04
+    },
+    "EV-102": {
+      "tag": "EV-102",
+      "type": "Evaporator",
+      "name": "Évaporateur 2e effet",
+      "temp_c": 80.0,
+      "pressure_kpa": 32.8,
+      "evap_kgh": 2423.5,
+      "nacl_ppt_kgh": 787.4,
+      "bpe_c": 10.35
+    },
+    "EV-101": {
+      "tag": "EV-101",
+      "type": "Evaporator",
+      "name": "Évaporateur 1er effet",
+      "temp_c": 100.0,
+      "pressure_kpa": 65.5,
+      "evap_kgh": 2810.4,
+      "nacl_ppt_kgh": 910.8,
+      "bpe_c": 13.45,
+      "boiler_mw": 1.93
+    },
+    "C-101": {
+      "tag": "C-101",
+      "type": "Condenser",
+      "name": "Condenseur vapeur V3",
+      "duty_kw": 1399.88,
+      "cooling_water_kgh": 100374.1
+    },
+    "VP-101": {
+      "tag": "VP-101",
+      "type": "Vacuum Pump",
+      "name": "Pompe à vide C-101",
+      "pressure_kpa": 14.2,
+      "duty_kw": 18.5
+    },
+    "VP-201": {
+      "tag": "VP-201",
+      "type": "Vacuum Pump",
+      "name": "Pompe à vide HX-101 / V4",
+      "pressure_kpa": 16.0,
+      "duty_kw": 7.18
+    },
+    "S-101": {
+      "tag": "S-101",
+      "type": "Centrifuge",
+      "name": "Centrifugeuse NaCl",
+      "nacl_solid_kgh": 1698.3,
+      "wash_s17_kgh": 67.9,
+      "purity_pct": 100.0
+    },
+    "V-102": {
+      "tag": "V-102",
+      "type": "Adiabatic Valve",
+      "name": "Vanne détente CR-201",
+      "p_out_kpa": 25.3
+    },
+    "CR-201": {
+      "tag": "CR-201",
+      "type": "Crystallizer",
+      "name": "Cristalliseur 1 (Flash)",
+      "temp_c": 75.0,
+      "pressure_kpa": 25.3,
+      "kcl_ppt_kgh": 106.1,
+      "flash_kgh": 240.0
+    },
+    "V-201": {
+      "tag": "V-201",
+      "type": "Adiabatic Valve",
+      "name": "Vanne détente CR-202",
+      "p_out_kpa": 8.3
+    },
+    "CR-202": {
+      "tag": "CR-202",
+      "type": "Crystallizer",
+      "name": "Cristalliseur 2 (Flash)",
+      "temp_c": 50.0,
+      "pressure_kpa": 8.3,
+      "kcl_ppt_kgh": 239.4,
+      "flash_kgh": 224.9
+    },
+    "CR-203": {
+      "tag": "CR-203",
+      "type": "Crystallizer",
+      "name": "Cristalliseur 3 (Refroid.)",
+      "temp_c": 25.0,
+      "pressure_kpa": 101.325,
+      "kcl_ppt_kgh": 211.7,
+      "duty_kw": 141.17,
+      "cooling_water_kgh": 17352.8
+    },
+    "S-201": {
+      "tag": "S-201",
+      "type": "Centrifuge",
+      "name": "Centrifugeuse KCl",
+      "cake_kgh": 577.4,
+      "moisture_pct": 3.5,
+      "wash_s18_kgh": 20.2
+    },
+    "D-201": {
+      "tag": "D-201",
+      "type": "Rotary Dryer",
+      "name": "Sécheur rotatif KCl",
+      "kcl_dry_kgh": 558.3,
+      "evap_kgh": 19.09,
+      "duty_kw": 20.19,
+      "air_kgh": 1107.0
+    },
+    "SPL-101": {
+      "tag": "SPL-101",
+      "type": "Stream Splitter",
+      "name": "Diviseur / Purge MgCl2",
+      "purge_pct": 8.73,
+      "purge_kgh": 495.3,
+      "recycle_kgh": 5177.8
+    },
+    "P-101": {
+      "tag": "P-101",
+      "type": "Centrifugal Pump",
+      "name": "Transfert EV-103 → EV-102",
+      "p_out_bar": 2.0,
+      "duty_kw": 0.313,
+      "flow_kgh": 13056.4,
+      "dp_kpa": 78.6
+    },
+    "P-102": {
+      "tag": "P-102",
+      "type": "Centrifugal Pump",
+      "name": "Transfert EV-102 → EV-101",
+      "p_out_bar": 2.0,
+      "duty_kw": 0.297,
+      "flow_kgh": 10632.9,
+      "dp_kpa": 92.7
+    },
+    "P-103": {
+      "tag": "P-103",
+      "type": "Centrifugal Pump",
+      "name": "Boues NaCl → S-101",
+      "p_out_bar": 2.0,
+      "duty_kw": 0.207,
+      "flow_kgh": 7822.5,
+      "dp_kpa": 94.5
+    },
+    "P-201": {
+      "tag": "P-201",
+      "type": "Centrifugal Pump",
+      "name": "Transfert CR-202 → CR-203",
+      "p_out_bar": 2.0,
+      "duty_kw": 0.251,
+      "flow_kgh": 5884.8,
+      "dp_kpa": 143.0
+    },
+    "P-202": {
+      "tag": "P-202",
+      "type": "Centrifugal Pump",
+      "name": "Boues KCl → S-201",
+      "p_out_bar": 2.0,
+      "duty_kw": 0.181,
+      "flow_kgh": 6230.2,
+      "dp_kpa": 98.7
+    },
+    "P-203": {
+      "tag": "P-203",
+      "type": "Centrifugal Pump",
+      "name": "Recyclage S16 → MIX-101",
+      "p_out_bar": 2.0,
+      "duty_kw": 0.153,
+      "flow_kgh": 5177.8,
+      "dp_kpa": 98.7
+    }
+  },
+  "trajectory": [
+    {
+      "tag": "S2",
+      "label": "S2 Mélangeur",
+      "temp_c": 25.0,
+      "nacl_g100g": 20.33,
+      "kcl_g100g": 9.3,
+      "mgcl2_g100g": 5.08
+    },
+    {
+      "tag": "EV-103",
+      "label": "EV-103 (3e effet)",
+      "temp_c": 60.0,
+      "nacl_g100g": 25.05,
+      "kcl_g100g": 11.46,
+      "mgcl2_g100g": 6.26
+    },
+    {
+      "tag": "EV-102",
+      "label": "EV-102 (2e effet)",
+      "temp_c": 80.0,
+      "nacl_g100g": 22.36,
+      "kcl_g100g": 15.59,
+      "mgcl2_g100g": 8.52
+    },
+    {
+      "tag": "EV-101",
+      "label": "EV-101 (1er effet)",
+      "temp_c": 100.0,
+      "nacl_g100g": 15.15,
+      "kcl_g100g": 26.79,
+      "mgcl2_g100g": 14.64
+    },
+    {
+      "tag": "CR-201",
+      "label": "CR-201 (Crist. 1)",
+      "temp_c": 75.0,
+      "nacl_g100g": 14.69,
+      "kcl_g100g": 23.35,
+      "mgcl2_g100g": 14.2
+    },
+    {
+      "tag": "CR-202",
+      "label": "CR-202 (Crist. 2)",
+      "temp_c": 50.0,
+      "nacl_g100g": 14.75,
+      "kcl_g100g": 17.48,
+      "mgcl2_g100g": 14.26
+    },
+    {
+      "tag": "CR-203",
+      "label": "CR-203 (Crist. 3)",
+      "temp_c": 25.0,
+      "nacl_g100g": 14.75,
+      "kcl_g100g": 12.21,
+      "mgcl2_g100g": 14.26
+    }
+  ],
+  "warnings": [
+    {
+      "level": "warning",
+      "title": "MgCl2 au seuil carnallite",
+      "detail": "MgCl2 dans S14 = 10.10% (seuil 10.0%) : fonctionnement en limite, comme au PFD. Une légère hausse de la purge SPL-101 donne une marge."
+    }
+  ],
+  "logs": [
+    "[DWSIM Solver] Démarrage résolution · Modèle: PHREEQC Pitzer + Extended UNIQUAC",
+    "[Feed S1] Débit=10000.0 kg/h · T=25.0°C · P=1.013 bar · NaCl=17.50% · KCl=6.00% · MgCl2=0.50%",
+    "[Calage PFD] η1=1.015 · η2=1.013 · η3=1.007 · k_flash=1.301 (calés sur V1/V2/V3/V4 du PFD nominal)",
+    "[Tear S16] Estimation initiale = 5228.0 kg/h (× S1/10 000 = 1.00) (eau 3674.2 · NaCl 605.4 · KCl 425.6 · MgCl2 522.8)",
+    "[Recycle S16 · Newton-Raphson] Convergé en 6 itérations (résidu=7.73e-06, S16=5177.8 kg/h)",
+    "[PHREEQC] Le module Python `phreeqpython` n'est pas encore installé dans l'environnement actif. Exécutez `pip install phreeqpython` pour activer PHREEQC pitzer.dat natif.",
+    "[Résultats] KCl S19=557.2 kg/h (Rdt 92.9%) · NaCl S7=1698.3 kg/h · Purge S15=495.3 kg/h (MgCl2=10.10%) · Bilan matière 0.001%"
+  ],
+  "phreeqc": {
+    "available": false,
+    "engine": "Extended UNIQUAC / Pitzer Calibré (phreeqpython non installé)",
+    "message": "Le module Python `phreeqpython` n'est pas encore installé dans l'environnement actif. Exécutez `pip install phreeqpython` pour activer PHREEQC pitzer.dat natif.",
+    "stages": []
+  }
+}
